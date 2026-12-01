@@ -6,3 +6,6 @@ coverage/
 
 # Logs
 *.log
+
+# Cliente de Prisma: se genera en el postinstall (docs/decisiones/0009)
+src/generated/
