@@ -18,7 +18,7 @@ El PDF pide priorizar lo obligatorio (HU-01 a HU-04) y entregar antes de las 10:
 | Hito | Objetivo | Historias | Resultado verificable | Esfuerzo | Estado |
 |---|---|---|---|---|---|
 | 0 | Fundaciones del repositorio | — | BD *healthy*, API en :3000 y Front en :3001 responden | 0.5 h | Hecho |
-| 1 | Modelo de datos y migraciones | HU-01 | Las migraciones crean el esquema desde una BD vacía | 0.75 h | Pendiente |
+| 1 | Modelo de datos y migraciones | HU-01 | Las migraciones crean el esquema desde una BD vacía | 0.75 h | Hecho |
 | 2 | Carga inicial desde el CSV | HU-01 | Un comando carga el CSV, muestra el resumen y no duplica al repetirse | 1.5 h | Pendiente |
 | 3 | Autenticación, roles y categorías (API) | HU-03, HU-04 | Login devuelve el JWT; 401 sin token; 403 para manager | 1 h | Pendiente |
 | 4 | API de productos | HU-02, HU-04 | CRUD completo con 400, 404 y 409 correctos | 1.5 h | Pendiente |
@@ -58,7 +58,7 @@ El PDF pide priorizar lo obligatorio (HU-01 a HU-04) y entregar antes de las 10:
 - Tablas: categorías, subcategorías, productos y usuarios (y la tabla de importación si se aprueba [R12](#requisitos-del-pdf-que-chocan-con-buenas-prácticas)).
 - Llaves foráneas, índice único de UPC y migración inicial ejecutable con un comando.
 
-**Decisiones pendientes**
+**Decisiones** (resueltas en [0009 a 0014](../../docs/decisiones/README.md))
 
 - ORM: Prisma o TypeORM. Propuesta preliminar: Prisma (esquema legible en un solo archivo, migraciones SQL generadas). TypeORM es la opción "nativa" de Nest.
 - Tipo de dato del UPC: ver [R11](#requisitos-del-pdf-que-chocan-con-buenas-prácticas).
