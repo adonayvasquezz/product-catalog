@@ -1,46 +1,61 @@
-# Prueba Técnica – Catálogo de Productos UPC
+# Catálogo de Productos UPC
 
-Las instrucciones completas están en **`PruebaTecnica_Productos_UPC.pdf`**. Este README solo explica cómo levantar la base de datos.
+Aplicación full-stack para administrar un catálogo de productos identificados por código UPC. Carga el catálogo desde un CSV a PostgreSQL, expone una API REST y ofrece un Front para que usuarios autenticados lo consulten y administren.
 
-## Contenido del paquete
+Prueba técnica; los requisitos completos están en [`PruebaTecnica_Productos_UPC.pdf`](PruebaTecnica_Productos_UPC.pdf).
 
-| Archivo | Descripción |
-|---|---|
-| `PruebaTecnica_Productos_UPC.pdf` | Instrucciones, historias de usuario y criterios de evaluación |
-| `data/productos.csv` | Datos para la carga inicial |
-| `docker-compose.yml` | PostgreSQL 16 listo para usar |
-| `.env.example` | Variables de entorno de referencia |
+## Stack
 
-## Levantar PostgreSQL
+| Parte | Tecnología | Carpeta | Puerto |
+|---|---|---|---|
+| API | NestJS 12 (TypeScript, ESM) | `api/` | 3000 |
+| Front | Next.js 16 (React 19, Tailwind CSS) | `web/` | 3001 |
+| Base de datos | PostgreSQL 16 en Docker | `docker-compose.yml` | 5432 |
+
+## Requisitos
+
+- Node.js 22 LTS con npm (versión fijada en `.nvmrc`).
+- Docker Desktop, o Docker Engine con Compose v2.
+
+## Cómo levantarlo
+
+Las variables de entorno ya están en `.env`. Está versionado a propósito: son valores locales de prueba.
+
+**1. Base de datos**
 
 ```bash
-cp .env.example .env
 docker compose up -d
 docker compose ps          # el servicio "db" debe aparecer como (healthy)
 ```
 
-Probar la conexión:
+**2. API** (http://localhost:3000)
 
 ```bash
-docker exec -it prueba-upc-db psql -U prueba -d productos_upc -c "select 1"
+cd api
+npm install
+npm run start:dev
 ```
 
-Cadena de conexión: `postgresql://prueba:prueba123@localhost:5432/productos_upc`
-
-Dentro del contenedor, el CSV está disponible en `/data/productos.csv` (solo lectura).
-
-### Opcional: Adminer (cliente web)
+**3. Front** (http://localhost:3001), en otra terminal
 
 ```bash
-docker compose --profile tools up -d
+cd web
+npm install
+npm run dev
 ```
 
-Abre http://localhost:8080. Usa el sistema PostgreSQL, el servidor `db`, el usuario `prueba`, la contraseña `prueba123` y la base `productos_upc`.
+### Utilidades de la base de datos
 
-### Reiniciar desde cero
+- Probar la conexión: `docker exec -it prueba-upc-db psql -U prueba -d productos_upc -c "select 1"`
+- Cadena de conexión: `postgresql://prueba:prueba123@localhost:5432/productos_upc`
+- Adminer (cliente web opcional): `docker compose --profile tools up -d` y abrir http://localhost:8080 con el sistema PostgreSQL, el servidor `db`, el usuario `prueba`, la contraseña `prueba123` y la base `productos_upc`.
+- Reiniciar desde cero (borra los datos): `docker compose down -v`
+- Dentro del contenedor, el CSV está en `/data/productos.csv` (solo lectura).
 
-```bash
-docker compose down -v     # elimina el contenedor y los datos
-```
+## Documentación
 
-> Puedes copiar este `docker-compose.yml` a tu repositorio y extenderlo.
+- [Arquitectura](docs/arquitectura.md): estructura, módulos y responsabilidades.
+- [Implementación](docs/implementacion/README.md): cómo funciona cada parte y dónde cambiarla.
+- [Decisiones técnicas](docs/decisiones/README.md): por qué se eligió cada solución.
+- [Uso de IA](ia/README.md): herramientas, prompts, planes y criterio aplicado.
+- [AGENTS.md](AGENTS.md): principios y reglas de trabajo, para personas y agentes de IA.
