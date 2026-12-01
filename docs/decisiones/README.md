@@ -12,6 +12,12 @@ Nivel 4 de la documentación: por qué se eligió cada solución. Hay un archivo
 | [0006](0006-estilos-tailwind.md) | Estilos del Front con Tailwind CSS | Aceptada | 0 |
 | [0007](0007-plantillas-api-y-front.md) | Plantillas: API en ESM con Vitest, Front con App Router; guías oficiales para agentes de IA | Aceptada | 0 |
 | [0008](0008-requisitos-fuera-del-repositorio.md) | El PDF de requisitos fuera del repositorio | Aceptada | 0 |
+| [0009](0009-orm-prisma.md) | ORM: Prisma 7, cliente generado al instalar, migraciones con comando explícito | Aceptada | 1 |
+| [0010](0010-carga-del-env-en-la-api.md) | Carga del `.env` en la API con `process.loadEnvFile` | Aceptada | 1 |
+| [0011](0011-modelo-de-datos.md) | Modelo de datos: la categoría del producto se deriva de su subcategoría | Aceptada | 1 |
+| [0012](0012-upc-como-texto.md) | UPC como texto de 12 dígitos (R11) | Aceptada | 1 |
+| [0013](0013-contrasenas-con-hash.md) | Contraseñas con hash y comando de reseteo (R4) | Aceptada | 1 |
+| [0014](0014-tabla-de-importacion.md) | Tabla de importación con todas las filas del CSV (R12) | Aceptada | 1 |
 
 ## Plantilla
 
