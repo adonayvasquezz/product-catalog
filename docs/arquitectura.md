@@ -34,6 +34,10 @@ NestJS 12 en ESM ([0007](decisiones/0007-plantillas-api-y-front.md)). Cada módu
 | `src/app.module.ts` | Módulo raíz: importa los demás. |
 | `src/config.ts` | Único lugar que lee variables de entorno ([0010](decisiones/0010-carga-del-env-en-la-api.md)). |
 | `src/prisma/` | `PrismaModule` y `PrismaService`: la única conexión a la BD. Lo importa cada módulo que usa datos. |
+| `src/import/` | `ImportModule`: carga inicial del CSV con `POST /load` ([detalle](implementacion/carga-inicial.md)). |
+| `src/products/` | Reglas del producto. Por ahora, la del UPC (`upc.ts`), que comparten la carga y la futura API. |
+| `src/auth/` | Autenticación. Por ahora, el hash de contraseñas (`password.ts`). |
+| `src/common/` | Utilidades sin dueño propio: fechas UTC en el formato del PDF (`dates.ts`). |
 | `prisma/` | Esquema y migraciones de la base de datos ([detalle](implementacion/base-de-datos.md)). |
 | `src/generated/` | Cliente de Prisma generado; no se versiona. |
 

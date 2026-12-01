@@ -45,6 +45,22 @@ npm install
 npm run dev
 ```
 
+## Carga inicial
+
+Con la API corriendo, carga `data/productos.csv` en la base de datos y crea los usuarios iniciales:
+
+```bash
+curl -X POST http://localhost:3000/load
+```
+
+En Windows PowerShell 5 se puede usar `Invoke-RestMethod -Method Post http://localhost:3000/load`.
+
+Responde un resumen en JSON con las categorías, subcategorías y productos cargados, y con cada fila rechazada, duplicada o cargada con advertencias. Con el CSV entregado: 120 filas → 110 productos, 1 fila duplicada y 9 rechazadas.
+
+- Se puede repetir: no duplica nada, y los productos vuelven a quedar como en el CSV.
+- Todas las filas, también las rechazadas, quedan en la tabla `import_rows` con su motivo.
+- Detalle y reglas: [docs/implementacion/carga-inicial.md](docs/implementacion/carga-inicial.md).
+
 ### Utilidades de la base de datos
 
 - Probar la conexión: `docker exec -it prueba-upc-db psql -U prueba -d productos_upc -c "select 1"`

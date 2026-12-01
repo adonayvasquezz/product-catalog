@@ -5,6 +5,7 @@ Nivel 3 de la documentación: cómo funcionan las partes importantes y dónde mo
 | Parte | Documento |
 |---|---|
 | Base de datos: esquema, migraciones y conexión | [base-de-datos.md](base-de-datos.md) |
+| Carga inicial del CSV (`POST /load`) | [carga-inicial.md](carga-inicial.md) |
 
 ## ¿Dónde cambio…?
 
@@ -15,6 +16,10 @@ Nivel 3 de la documentación: cómo funcionan las partes importantes y dónde mo
 | Cambiar el puerto de la API | `PORT` en el `.env` | 3000 por defecto (`api/src/config.ts`) |
 | Cambiar el puerto del Front | `web/package.json`, scripts `dev` y `start` | |
 | Cambiar tablas o columnas | `api/prisma/schema.prisma` + una migración | Pasos en [base-de-datos.md](base-de-datos.md#cambiar-el-esquema) |
+| Cambiar cómo se valida una fila del CSV | `api/src/import/csv-row.ts` | Reglas entre filas: `import-plan.ts` ([detalle](carga-inicial.md#cambios-frecuentes)) |
+| Cambiar la regla del UPC | `api/src/products/upc.ts` | Aplica a la carga y a la API |
+| Cambiar el formato de las fechas | `api/src/common/dates.ts` | Único lugar que lee y escribe fechas UTC |
+| Cambiar los usuarios iniciales | `api/src/import/initial-users.ts` | Solo se crean si no existen |
 | Agregar una dependencia a la API | `cd api` y `npx npm@11 install <paquete>` | Ver la nota siguiente |
 
 ## Dependencias de la API y npm 10
