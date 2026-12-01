@@ -19,7 +19,7 @@ El PDF pide priorizar lo obligatorio (HU-01 a HU-04) y entregar antes de las 10:
 |---|---|---|---|---|---|
 | 0 | Fundaciones del repositorio | — | BD *healthy*, API en :3000 y Front en :3001 responden | 0.5 h | Hecho |
 | 1 | Modelo de datos y migraciones | HU-01 | Las migraciones crean el esquema desde una BD vacía | 0.75 h | Hecho |
-| 2 | Carga inicial desde el CSV | HU-01 | Un comando carga el CSV, muestra el resumen y no duplica al repetirse | 1.5 h | Pendiente |
+| 2 | Carga inicial desde el CSV | HU-01 | Un comando carga el CSV, muestra el resumen y no duplica al repetirse | 1.5 h | Hecho |
 | 3 | Autenticación, roles y categorías (API) | HU-03, HU-04 | Login devuelve el JWT; 401 sin token; 403 para manager | 1 h | Pendiente |
 | 4 | API de productos | HU-02, HU-04 | CRUD completo con 400, 404 y 409 correctos | 1.5 h | Pendiente |
 | 5 | Front: base, login y sesión | HU-03 | Login, sesión que sobrevive a la recarga, logout | 1 h | Pendiente |
@@ -82,7 +82,7 @@ El PDF pide priorizar lo obligatorio (HU-01 a HU-04) y entregar antes de las 10:
 - Creación de los usuarios `admin@prueba.local` y `manager@prueba.local`.
 - Resumen final: categorías, subcategorías y productos cargados, y filas rechazadas con su motivo.
 
-**Decisiones pendientes**
+**Decisiones** (resueltas en [0015 a 0018](../../docs/decisiones/README.md))
 
 - Mecanismo: comando o endpoint. Ver [R13](#requisitos-del-pdf-que-chocan-con-buenas-prácticas).
 - Qué hacer con las filas inválidas. Ver [R12](#requisitos-del-pdf-que-chocan-con-buenas-prácticas) y la tabla de hallazgos.
@@ -104,7 +104,11 @@ El PDF pide priorizar lo obligatorio (HU-01 a HU-04) y entregar antes de las 10:
 - `GET /categories` y `GET /categories/:categoryCode/subcategories`.
 - CORS.
 
-**Decisiones pendientes:** [R1](#requisitos-del-pdf-que-chocan-con-buenas-prácticas), **R2 (la más importante)**, R3, R4 (si no se cerró en el hito 1), R5, R6, R14. Además: `@nestjs/jwt` con guards propios o Passport. Propuesta preliminar: guards propios, porque hay un solo mecanismo de autenticación y Passport añadiría una capa que no se necesita.
+**Decisiones pendientes:** [R1](#requisitos-del-pdf-que-chocan-con-buenas-prácticas), **R2 (la más importante)**, R3, R5, R6, R14 (R4 se resolvió en [0013](../../docs/decisiones/0013-contrasenas-con-hash.md)). Además:
+
+- Librería: Nest 12 trae `@nestjs/authentication` oficial (guard global, `@Public()`, `PasswordHasher`), frente a `@nestjs/jwt` con guards propios. Si se adopta, `PasswordHasher` reemplazaría a `api/src/auth/password.ts`.
+- `POST /load` debe quedar público al agregar la autenticación ([0015](../../docs/decisiones/0015-carga-por-endpoint.md)).
+- Comando para que soporte restablezca contraseñas, pendiente desde [0013](../../docs/decisiones/0013-contrasenas-con-hash.md).
 
 **Terminado cuando:** con `curl`, el login devuelve el token; sin token o con un token inválido se recibe 401; los dos roles pueden consultar categorías.
 
