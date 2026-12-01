@@ -1,0 +1,94 @@
+// Esquema de la base de datos. Por qué está así: docs/decisiones/0011-modelo-de-datos.md
+// Después de cambiarlo: npm run db:migrate:dev -- --name <que-cambio>
+
+generator client {
+  provider               = "prisma-client"
+  output                 = "../src/generated/prisma"
+  runtime                = "nodejs"
+  moduleFormat           = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension    = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Category {
+  code          String        @id @db.VarChar(20)
+  subCategories SubCategory[]
+
+  @@map("categories")
+}
+
+model SubCategory {
+  code         String    @id @db.VarChar(20)
+  categoryCode String    @map("category_code") @db.VarChar(20)
+  category     Category  @relation(fields: [categoryCode], references: [code])
+  products     Product[]
+
+  @@index([categoryCode])
+  @@map("subcategories")
+}
+
+/// La categoría del producto se obtiene de su subcategoría: no se guarda dos veces.
+model Product {
+  id              Int         @id @default(autoincrement())
+  /// Exactamente 12 dígitos: la migración inicial agrega un CHECK (docs/decisiones/0012-upc-como-texto.md).
+  upcCode         String      @unique @map("upc_code") @db.Char(12)
+  upcDescription  String?     @map("upc_description")
+  subCategoryCode String      @map("subcategory_code") @db.VarChar(20)
+  subCategory     SubCategory @relation(fields: [subCategoryCode], references: [code])
+  dateAdded       DateTime    @map("date_added") @db.Timestamptz(0)
+  updatedDate     DateTime    @map("updated_date") @db.Timestamptz(0)
+  addedBy         String      @map("added_by") @db.VarChar(100)
+  modifiedBy      String      @map("modified_by") @db.VarChar(100)
+
+  @@index([subCategoryCode])
+  @@map("products")
+}
+
+enum UserRole {
+  admin
+  manager
+
+  @@map("user_role")
+}
+
+/// La contraseña se guarda como hash, nunca en claro (docs/decisiones/0013-contrasenas-con-hash.md).
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique @db.VarChar(255)
+  passwordHash String   @map("password_hash")
+  role         UserRole
+
+  @@map("users")
+}
+
+enum ImportStatus {
+  loaded
+  duplicate
+  rejected
+
+  @@map("import_status")
+}
+
+/// Cada línea del CSV tal cual, con el resultado de la carga (docs/decisiones/0014-tabla-de-importacion.md).
+model ImportRow {
+  lineNumber      Int          @id @map("line_number")
+  rawLine         String       @map("raw_line")
+  sourceId        String?      @map("source_id")
+  upcDescription  String?      @map("upc_description")
+  upcCode         String?      @map("upc_code")
+  categoryCode    String?      @map("category_code")
+  subCategoryCode String?      @map("subcategory_code")
+  dateAdded       String?      @map("date_added")
+  updatedDate     String?      @map("updated_date")
+  addedBy         String?      @map("added_by")
+  modifiedBy      String?      @map("modified_by")
+  status          ImportStatus
+  reason          String?
+  importedAt      DateTime     @default(now()) @map("imported_at") @db.Timestamptz(0)
+
+  @@map("import_rows")
+}
