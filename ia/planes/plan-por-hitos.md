@@ -1,6 +1,6 @@
 # Plan por hitos
 
-Plan para construir el Catálogo de Productos UPC de forma incremental. Fuente de verdad: [`PruebaTecnica_Productos_UPC.pdf`](../../PruebaTecnica_Productos_UPC.pdf). Reglas de trabajo: [`AGENTS.md`](../../AGENTS.md).
+Plan para construir el Catálogo de Productos UPC de forma incremental. Fuente de verdad: el PDF de la prueba técnica, que no está en el repositorio ([dónde encontrarlo](../../AGENTS.md#contexto-en-30-segundos)). Reglas de trabajo: [`AGENTS.md`](../../AGENTS.md).
 
 - **Generado por:** Claude (Claude Code), a partir del prompt [`01-plan-inicial`](../prompts/01-plan-inicial.md).
 - **Estado:** propuesta, pendiente de revisión. Las decisiones marcadas como *pendientes* se confirman al iniciar cada hito; las *propuestas preliminares* son solo un punto de partida.

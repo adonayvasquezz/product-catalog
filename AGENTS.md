@@ -5,7 +5,7 @@ Guía para cualquier persona o agente de IA que trabaje en este repositorio. Lé
 ## Contexto en 30 segundos
 
 - **Qué es:** catálogo de productos identificados por código UPC (prueba técnica).
-- **Fuente de verdad:** [`PruebaTecnica_Productos_UPC.pdf`](PruebaTecnica_Productos_UPC.pdf). Si algo no está claro o choca con buenas prácticas, se consulta antes de implementar.
+- **Fuente de verdad:** el documento de la prueba técnica, `PruebaTecnica_Productos_UPC.pdf`. No está en el repositorio: hay una copia local junto a la carpeta del proyecto (`../PruebaTecnica_Productos_UPC.pdf`). Las referencias como "PDF §7" o "HU-02 #5" apuntan a sus secciones. Si algo no está claro o choca con buenas prácticas, se consulta antes de implementar.
 - **Stack obligatorio:** NestJS (API), Next.js (Front), PostgreSQL (vía `docker-compose.yml`).
 - **Plan de trabajo:** [`ia/planes/plan-por-hitos.md`](ia/planes/plan-por-hitos.md).
 

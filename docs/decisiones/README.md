@@ -11,6 +11,7 @@ Nivel 4 de la documentación: por qué se eligió cada solución. Hay un archivo
 | [0005](0005-docker-solo-bd.md) | Docker solo para la BD durante el desarrollo | Aceptada | 0 |
 | [0006](0006-estilos-tailwind.md) | Estilos del Front con Tailwind CSS | Aceptada | 0 |
 | [0007](0007-plantillas-api-y-front.md) | Plantillas: API en ESM con Vitest, Front con App Router; guías oficiales para agentes de IA | Aceptada | 0 |
+| [0008](0008-requisitos-fuera-del-repositorio.md) | El PDF de requisitos fuera del repositorio | Aceptada | 0 |
 
 ## Plantilla
 

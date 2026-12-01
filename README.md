@@ -2,7 +2,7 @@
 
 Aplicación full-stack para administrar un catálogo de productos identificados por código UPC. Carga el catálogo desde un CSV a PostgreSQL, expone una API REST y ofrece un Front para que usuarios autenticados lo consulten y administren.
 
-Prueba técnica; los requisitos completos están en [`PruebaTecnica_Productos_UPC.pdf`](PruebaTecnica_Productos_UPC.pdf).
+Prueba técnica. Los requisitos vienen del documento de la prueba, que no se incluye en el repositorio.
 
 ## Stack
 
