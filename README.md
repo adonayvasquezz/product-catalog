@@ -32,7 +32,8 @@ docker compose ps          # el servicio "db" debe aparecer como (healthy)
 
 ```bash
 cd api
-npm install
+npm install            # también genera el cliente de Prisma
+npm run db:migrate     # crea las tablas en la base de datos
 npm run start:dev
 ```
 

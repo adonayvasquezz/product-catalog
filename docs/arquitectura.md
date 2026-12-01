@@ -26,13 +26,22 @@ Navegador ──► Front (Next.js, :3001) ──HTTP/JSON──► API (NestJS,
 
 ## API (`api/`)
 
-Por ahora es la plantilla de Nest 12 (ESM, [0007](decisiones/0007-plantillas-api-y-front.md)):
+NestJS 12 en ESM ([0007](decisiones/0007-plantillas-api-y-front.md)). Cada módulo nuevo se documenta aquí cuando se crea.
 
-- `src/main.ts` crea la aplicación y escucha en el puerto 3000.
-- `src/app.module.ts` es el módulo raíz, que importa los demás.
-- `AppController` y `AppService` son el ejemplo de la plantilla; se reemplazarán con los módulos del catálogo.
+| Ruta | Responsabilidad |
+|---|---|
+| `src/main.ts` | Crea la aplicación y escucha en `config.port`. |
+| `src/app.module.ts` | Módulo raíz: importa los demás. |
+| `src/config.ts` | Único lugar que lee variables de entorno ([0010](decisiones/0010-carga-del-env-en-la-api.md)). |
+| `src/prisma/` | `PrismaModule` y `PrismaService`: la única conexión a la BD. Lo importa cada módulo que usa datos. |
+| `prisma/` | Esquema y migraciones de la base de datos ([detalle](implementacion/base-de-datos.md)). |
+| `src/generated/` | Cliente de Prisma generado; no se versiona. |
 
-Cada módulo nuevo se documenta aquí cuando se crea.
+`AppController` y `AppService` siguen siendo el ejemplo de la plantilla; se reemplazarán con los módulos del catálogo.
+
+## Base de datos
+
+`categories` 1──N `subcategories` 1──N `products`, además de `users` e `import_rows`. La categoría de un producto se obtiene de su subcategoría ([0011](decisiones/0011-modelo-de-datos.md)). El esquema vive en `api/prisma/schema.prisma` y se crea con migraciones (`npm run db:migrate`).
 
 ## Front (`web/`)
 
