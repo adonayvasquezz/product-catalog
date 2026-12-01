@@ -18,6 +18,10 @@ Nivel 4 de la documentación: por qué se eligió cada solución. Hay un archivo
 | [0012](0012-upc-como-texto.md) | UPC como texto de 12 dígitos (R11) | Aceptada | 1 |
 | [0013](0013-contrasenas-con-hash.md) | Contraseñas con hash y comando de reseteo (R4) | Aceptada | 1 |
 | [0014](0014-tabla-de-importacion.md) | Tabla de importación con todas las filas del CSV (R12) | Aceptada | 1 |
+| [0015](0015-carga-por-endpoint.md) | Carga inicial por endpoint `POST /load` sin token (R13) | Aceptada | 2 |
+| [0016](0016-lector-csv.md) | Lector CSV: csv-parse | Aceptada | 2 |
+| [0017](0017-recarga-el-csv-sobrescribe.md) | Al repetir la carga, el CSV sobrescribe los productos | Aceptada | 2 |
+| [0018](0018-validacion-de-filas-del-csv.md) | Validación y normalización de las filas del CSV | Aceptada | 2 |
 
 ## Plantilla
 
