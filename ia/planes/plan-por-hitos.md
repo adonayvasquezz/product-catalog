@@ -15,17 +15,17 @@ El PDF pide priorizar lo obligatorio (HU-01 a HU-04) y entregar antes de las 10:
 
 ## Mapa de hitos
 
-| Hito | Objetivo | Historias | Resultado verificable | Esfuerzo |
-|---|---|---|---|---|
-| 0 | Fundaciones del repositorio | — | BD *healthy*, API en :3000 y Front en :3001 responden | 0.5 h |
-| 1 | Modelo de datos y migraciones | HU-01 | Las migraciones crean el esquema desde una BD vacía | 0.75 h |
-| 2 | Carga inicial desde el CSV | HU-01 | Un comando carga el CSV, muestra el resumen y no duplica al repetirse | 1.5 h |
-| 3 | Autenticación, roles y categorías (API) | HU-03, HU-04 | Login devuelve el JWT; 401 sin token; 403 para manager | 1 h |
-| 4 | API de productos | HU-02, HU-04 | CRUD completo con 400, 404 y 409 correctos | 1.5 h |
-| 5 | Front: base, login y sesión | HU-03 | Login, sesión que sobrevive a la recarga, logout | 1 h |
-| 6 | Front: gestión de productos | HU-02, HU-04, HU-E3 | Listado, detalle, formulario y eliminación; manager sin acciones | 1.5 h |
-| 7 | Cierre de lo obligatorio | — | Entregables del PDF §10 completos y probados desde un clon limpio | 0.75 h |
-| 8 | Extras | HU-E1, HU-E2 | Pruebas con Jest y endpoint `/health` | resto |
+| Hito | Objetivo | Historias | Resultado verificable | Esfuerzo | Estado |
+|---|---|---|---|---|---|
+| 0 | Fundaciones del repositorio | — | BD *healthy*, API en :3000 y Front en :3001 responden | 0.5 h | Hecho |
+| 1 | Modelo de datos y migraciones | HU-01 | Las migraciones crean el esquema desde una BD vacía | 0.75 h | Pendiente |
+| 2 | Carga inicial desde el CSV | HU-01 | Un comando carga el CSV, muestra el resumen y no duplica al repetirse | 1.5 h | Pendiente |
+| 3 | Autenticación, roles y categorías (API) | HU-03, HU-04 | Login devuelve el JWT; 401 sin token; 403 para manager | 1 h | Pendiente |
+| 4 | API de productos | HU-02, HU-04 | CRUD completo con 400, 404 y 409 correctos | 1.5 h | Pendiente |
+| 5 | Front: base, login y sesión | HU-03 | Login, sesión que sobrevive a la recarga, logout | 1 h | Pendiente |
+| 6 | Front: gestión de productos | HU-02, HU-04, HU-E3 | Listado, detalle, formulario y eliminación; manager sin acciones | 1.5 h | Pendiente |
+| 7 | Cierre de lo obligatorio | — | Entregables del PDF §10 completos y probados desde un clon limpio | 0.75 h | Pendiente |
+| 8 | Extras | HU-E1, HU-E2 | Pruebas automatizadas y endpoint `/health` | resto | Pendiente |
 
 ## Hito 0 · Fundaciones del repositorio
 
@@ -37,7 +37,7 @@ El PDF pide priorizar lo obligatorio (HU-01 a HU-04) y entregar antes de las 10:
 - README de nivel 1 reorganizado (esqueleto) y primera versión de `docs/arquitectura.md`.
 - Repositorio público remoto (GitHub, GitLab o Bitbucket): lo creas tú; aquí solo se conecta.
 
-**Decisiones pendientes**
+**Decisiones** (resueltas en [0002 a 0007](../../docs/decisiones/README.md))
 
 - Organización: carpetas independientes `api/` y `web/`, o *workspaces* de npm/pnpm. Propuesta preliminar: independientes.
 - Gestor de paquetes: npm o pnpm. Propuesta preliminar: npm (viene con Node; menos fricción para el evaluador).
@@ -141,7 +141,7 @@ El PDF pide priorizar lo obligatorio (HU-01 a HU-04) y entregar antes de las 10:
 
 **Decisiones pendientes**
 
-- Estilos: CSS Modules, Tailwind o una librería de componentes.
+- Estilos: resuelto en el hito 0, Tailwind ([0006](../../docs/decisiones/0006-estilos-tailwind.md)).
 - Peticiones: `fetch` con estado propio, o TanStack Query / SWR.
 - `NEXT_PUBLIC_JWT_SECRET`: depende de lo decidido en R2.
 
@@ -185,7 +185,7 @@ El PDF pide priorizar lo obligatorio (HU-01 a HU-04) y entregar antes de las 10:
 
 ## Hito 8 · Extras (orden del PDF)
 
-- **HU-E1 · Pruebas con Jest:** reglas de productos (campos obligatorios, UPC único, subcategoría de su categoría) y autenticación (login, permisos por rol). Un comando documentado.
+- **HU-E1 · Pruebas automatizadas:** el PDF pide Jest; se usará Vitest, la plantilla elegida para la API ([0007](../../docs/decisiones/0007-plantillas-api-y-front.md)). Reglas de productos (campos obligatorios, UPC único, subcategoría de su categoría) y autenticación (login, permisos por rol). Un comando documentado.
 - **HU-E2 · `/health`:** estado de la API y de la BD, usado como *healthcheck* en `docker-compose.yml`. Implica decidir si la API (y el Front) se dockerizan.
 - **HU-E3:** ya queda hecho en el hito 6; aquí solo se verifica.
 
