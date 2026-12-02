@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { DeleteProductButton } from "@/components/DeleteProductButton";
-import { Badge, ButtonLink, ErrorMessages, SuccessMessage } from "@/components/ui";
+import { Badge, ButtonLink, ErrorMessages, inputClasses, SuccessMessage } from "@/components/ui";
 import { api, errorMessages } from "@/lib/api";
 import { formatDateParts } from "@/lib/format";
 import { useSession } from "@/lib/session";
@@ -33,6 +33,9 @@ function ProductsList() {
   const [products, setProducts] = useState<Product[] | null>(null);
   const [notice, setNotice] = useState<string | null>(NOTICES[searchParams.get("mensaje") ?? ""] ?? null);
   const [errors, setErrors] = useState<string[]>([]);
+  const [search, setSearch] = useState("");
+
+  const visible = products ? filterProducts(products, search) : null;
 
   const load = useCallback(() => {
     api
@@ -54,7 +57,9 @@ function ProductsList() {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Productos</h1>
           <p className="text-sm text-gray-500">
-            {products ? `${products.length} productos en el catálogo` : "Cargando productos…"}
+            {!products && "Cargando productos…"}
+            {products && visible?.length === products.length && `${products.length} productos en el catálogo`}
+            {products && visible?.length !== products.length && `Mostrando ${visible?.length} de ${products.length} productos`}
           </p>
         </div>
         {isAdmin && <ButtonLink href="/products/new">+ Nuevo producto</ButtonLink>}
@@ -64,11 +69,23 @@ function ProductsList() {
       <ErrorMessages messages={errors} />
 
       {products && (
+        <input
+          type="search"
+          aria-label="Buscar productos"
+          placeholder="Buscar por descripción o código UPC…"
+          className={`${inputClasses} max-w-md`}
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+        />
+      )}
+
+      {products && visible && (
         <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
           <div className="overflow-x-auto">
             <table className="min-w-full text-left text-sm">
               <thead className="border-b border-gray-200 bg-gray-50 text-xs font-semibold uppercase tracking-wide text-gray-500">
                 <tr>
+                  <th className="px-4 py-3">Id</th>
                   <th className="px-4 py-3">Descripción</th>
                   <th className="px-4 py-3">Código UPC</th>
                   <th className="px-4 py-3">Categoría</th>
@@ -79,8 +96,16 @@ function ProductsList() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
-                {products.map((product) => (
+                {visible.length === 0 && (
+                  <tr>
+                    <td colSpan={8} className="px-4 py-10 text-center text-sm text-gray-500">
+                      Ningún producto coincide con «{search.trim()}».
+                    </td>
+                  </tr>
+                )}
+                {visible.map((product) => (
                   <tr key={product.id} className="transition-colors hover:bg-blue-50/40">
+                    <td className="px-4 py-3 font-mono text-xs text-gray-500">{product.id}</td>
                     <td className="px-4 py-3">
                       <Link href={`/products/${product.id}`} className="font-medium text-gray-900 hover:text-blue-700">
                         {product.upcDescription ?? <span className="font-normal italic text-gray-400">Sin descripción</span>}
@@ -101,7 +126,7 @@ function ProductsList() {
                     </td>
                     <td className="whitespace-nowrap px-4 py-3">
                       <div className="flex items-center justify-end gap-1">
-                        <ButtonLink href={`/products/${product.id}`} variant="ghost" size="sm">
+                        <ButtonLink href={`/products/${product.id}`} variant="outline" size="sm">
                           Ver
                         </ButtonLink>
                         {isAdmin && (
@@ -129,6 +154,22 @@ function ProductsList() {
       )}
     </section>
   );
+}
+
+/** Filtra por descripción o UPC, sin distinguir mayúsculas ni tildes ("jabon" encuentra "Jabón"). */
+function filterProducts(products: Product[], search: string): Product[] {
+  const term = normalize(search.trim());
+  if (!term) return products;
+  return products.filter(
+    (product) => normalize(product.upcDescription ?? "").includes(term) || product.upcCode.includes(term),
+  );
+}
+
+function normalize(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase();
 }
 
 /** Fecha en dos líneas: el día y, debajo, la hora en UTC. */

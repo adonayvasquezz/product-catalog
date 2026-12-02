@@ -7,6 +7,7 @@ const BUTTON_VARIANTS = {
   primary: "bg-blue-700 text-white shadow-sm hover:bg-blue-800",
   secondary: "border border-gray-300 bg-white text-gray-800 shadow-sm hover:bg-gray-50",
   danger: "bg-red-600 text-white shadow-sm hover:bg-red-700",
+  outline: "border border-blue-600 bg-white text-blue-700 hover:bg-blue-50",
   /** Acciones discretas, p. ej. dentro de una tabla. */
   ghost: "text-blue-700 hover:bg-blue-50",
   ghostDanger: "text-red-600 hover:bg-red-50",
@@ -14,7 +15,7 @@ const BUTTON_VARIANTS = {
 
 const BUTTON_SIZES = {
   md: "px-4 py-2 text-sm",
-  sm: "px-2.5 py-1 text-xs",
+  sm: "px-3.5 py-1 text-xs",
 };
 
 type Variant = keyof typeof BUTTON_VARIANTS;
