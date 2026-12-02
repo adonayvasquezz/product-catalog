@@ -22,6 +22,31 @@ services:
       timeout: 3s
       retries: 10
 
+  # Opcional: la API en Docker, con /health como healthcheck (HU-E2, docs/decisiones/0036).
+  # Se levanta con: docker compose --profile app up -d --build
+  # (no a la vez que la API con npm run start:dev: ambas usan el puerto 3000)
+  api:
+    build: ./api
+    container_name: prueba-upc-api
+    profiles: ["app"]
+    env_file: .env
+    environment:
+      # Dentro de Docker la base de datos se llama "db", no "localhost".
+      DATABASE_URL: postgresql://${POSTGRES_USER:-prueba}:${POSTGRES_PASSWORD:-prueba123}@db:5432/${POSTGRES_DB:-productos_upc}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 30s
+
   # Opcional: cliente web para inspeccionar la base de datos.
   # Se levanta con: docker compose --profile tools up -d
   adminer:
