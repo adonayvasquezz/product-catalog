@@ -28,6 +28,10 @@ Nivel 4 de la documentación: por qué se eligió cada solución. Hay un archivo
 | [0022](0022-token-segun-el-metodo.md) | Token en el header en GET y en el body en escrituras (R6) | Aceptada | 3 |
 | [0023](0023-eliminar-con-delete.md) | Eliminar con `DELETE /products/:id`, sin el GET del PDF (R7) | Aceptada | 3 |
 | [0024](0024-cumplir-login-get-sin-expiracion-y-cors.md) | Login por GET, token sin expiración y CORS abierto (R1, R3, R14) | Aceptada | 3 |
+| [0025](0025-auditoria-la-fija-la-api.md) | La auditoría del producto la fija la API (R8) | Aceptada | 4 |
+| [0026](0026-detalle-de-errores-segun-el-env.md) | Detalle de los errores inesperados según `ERROR_DETAILS` (R9) | Aceptada | 4 |
+| [0027](0027-validacion-con-zod.md) | Validación con zod | Aceptada | 4 |
+| [0028](0028-contrato-de-la-api-de-productos.md) | Contrato de la API de productos: PATCH, respuesta plana y códigos de error | Aceptada | 4 |
 
 ## Plantilla
 
