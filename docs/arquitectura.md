@@ -55,9 +55,9 @@ Next 16 (App Router) con Tailwind, en el puerto 3001. Todas las pantallas corren
 
 | Ruta | Responsabilidad |
 |---|---|
-| `src/app/` | Pantallas: `/login` y `/products` (protegida por `products/layout.tsx`). Delgadas: usan `lib/` y `components/`. |
-| `src/lib/` | `config.ts` (variables), `session.ts` (sesión), `api.ts` (único cliente HTTP) y `types.ts`. |
-| `src/components/` | Piezas visuales reutilizables. |
+| `src/app/` | Pantallas: `/login`, y `/products`, `/products/new`, `/products/[id]` y `/products/[id]/edit`, todas protegidas por `products/layout.tsx`. Son delgadas: usan `lib/` y `components/`. |
+| `src/lib/` | `config.ts` (variables), `session.ts` (sesión), `api.ts` (único cliente HTTP), `types.ts`, `product-schema.ts` (validación) y `format.ts` (fechas). |
+| `src/components/` | Piezas reutilizables: `ui.tsx` (botones, campos, mensajes), `ProductForm`, `DeleteProductButton` y `AdminOnly`. |
 
 Detalle: [implementacion/frontend.md](implementacion/frontend.md).
 

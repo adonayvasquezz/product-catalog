@@ -36,6 +36,9 @@ Nivel 3 de la documentación: cómo funcionan las partes importantes y dónde mo
 | Agregar una llamada a la API desde el Front | `web/src/lib/api.ts` | Ninguna pantalla usa `fetch` directamente |
 | Cambiar el aspecto de botones y campos | `web/src/components/ui.tsx` | |
 | Cambiar cómo se guarda o lee la sesión | `web/src/lib/session.ts` | |
+| Cambiar una regla de validación del producto | `api/src/products/products.schemas.ts` **y** `web/src/lib/product-schema.ts` | Están duplicadas a propósito ([0030](../decisiones/0030-validacion-del-front-con-zod.md)) |
+| Cambiar los campos o el comportamiento del formulario | `web/src/components/ProductForm.tsx` | Se usa al crear y al editar |
+| Cambiar las columnas de la tabla | `web/src/app/products/page.tsx` | |
 | Agregar una dependencia a la API | `cd api` y `npx npm@11 install <paquete>` | Ver la nota siguiente |
 
 ## Dependencias de la API y npm 10

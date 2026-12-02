@@ -63,7 +63,7 @@ Responde un resumen en JSON con las categorías, subcategorías y productos carg
 
 ## Credenciales y login
 
-La carga inicial crea estos usuarios:
+Abre http://localhost:3001 e inicia sesión con uno de estos usuarios, que crea la carga inicial:
 
 | Usuario | Contraseña | Rol | Permisos |
 |---|---|---|---|

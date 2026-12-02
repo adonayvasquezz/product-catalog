@@ -10,10 +10,29 @@ Cómo está armado el Front y dónde cambiarlo. Por qué está así: decisiones 
 | `lib/session.ts` | Única fuente de la sesión: token en `localStorage`, `useSession()`, `saveToken()` y `clearSession()`. |
 | `lib/api.ts` | Único cliente HTTP: una función por endpoint (`api.getProducts()`, etc.) y `ApiError` con los mensajes de la API. |
 | `lib/types.ts` | Forma de los datos de la API. |
-| `components/ui.tsx` | Piezas visuales base (`Button`, `ButtonLink`, `Field`, `ErrorMessages`) con las clases de Tailwind. |
+| `lib/product-schema.ts` | Validación del formulario con zod. **Mismas reglas que la API** (`api/src/products/products.schemas.ts`): si cambia una, cambiar ambas. |
+| `lib/format.ts` | Formato de fechas en pantalla (UTC). |
+| `components/ui.tsx` | Piezas visuales base (`Button`, `ButtonLink`, `Field`, `ErrorMessages`, `SuccessMessage`) con las clases de Tailwind. |
+| `components/ProductForm.tsx` | Formulario de crear y editar: validación, aviso de UPC repetido y listas Categoría → SubCategoría. |
+| `components/DeleteProductButton.tsx` | Eliminar con confirmación; se usa en el listado y en el detalle. |
+| `components/AdminOnly.tsx` | Muestra su contenido solo al admin (crear y editar). |
 | `app/login/page.tsx` | Login. |
 | `app/products/layout.tsx` | Protege todas las pantallas de productos y muestra el encabezado con el logout. |
+| `app/products/page.tsx` | Tabla con todos los productos y mensajes de confirmación (`?mensaje=creado`, `actualizado` o `eliminado`). |
+| `app/products/new/page.tsx`, `[id]/page.tsx`, `[id]/edit/page.tsx` | Crear, detalle y editar. |
 | `app/page.tsx` | `/` redirige a `/products` o a `/login`. |
+
+## Formulario de producto
+
+1. Al enviar, valida con `productFormSchema`: los tres campos obligatorios y el UPC de 12 dígitos. Los errores aparecen debajo de cada campo.
+2. Pide el listado completo y avisa si el UPC ya existe (HU-02 #5). La garantía final es el 409 de la API.
+3. Llama a `onSave` (crear o editar) y vuelve al listado con el mensaje de confirmación.
+
+Al cambiar la categoría se limpia la subcategoría y se piden las de la nueva (HU-E3). Solo se muestran las subcategorías de la categoría elegida. La auditoría no se edita: la fija la API ([0025](../decisiones/0025-auditoria-la-fija-la-api.md)); en la edición se muestra como información.
+
+## Roles en la interfaz
+
+El manager no ve "Nuevo producto", "Editar" ni "Eliminar", y `AdminOnly` le bloquea `/products/new` y `/products/[id]/edit` si las escribe en la URL. Es solo interfaz: la API responde 403 de todos modos.
 | `next.config.ts` | Carga el `.env` de la raíz y lista las variables que llegan al navegador. |
 
 ## Sesión
