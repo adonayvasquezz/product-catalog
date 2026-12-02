@@ -43,6 +43,16 @@ export function Field({ label, htmlFor, error, children }: { label: string; html
   );
 }
 
+/** Confirmación de una acción (p. ej. "Producto creado."). */
+export function SuccessMessage({ message }: { message: string | null }) {
+  if (!message) return null;
+  return (
+    <div role="status" className="rounded border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+      {message}
+    </div>
+  );
+}
+
 /** Mensajes de error de una acción (p. ej. los que devuelve la API). */
 export function ErrorMessages({ messages }: { messages: string[] }) {
   if (messages.length === 0) return null;
