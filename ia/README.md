@@ -57,3 +57,4 @@ Registro del uso de inteligencia artificial en esta prueba, como pide el PDF (§
 | 5 | `fetch` con cliente propio, estado propio + zod, fechas en UTC, estructura del Front | Aceptado | ([0029](../docs/decisiones/0029-arquitectura-del-front.md)–[0031](../docs/decisiones/0031-fechas-en-utc-en-pantalla.md)) |
 | 5 | Cargar el `.env` con `@next/env` | Corregido por la IA | No funcionaba (Next pisa las variables); se usa `process.loadEnvFile` como en la API ([07-hito-5](prompts/07-hito-5.md)) |
 | 5 | Quitar Cache Components que activó la plantilla; renombrar a `NEXT_PUBLIC_JWT_SECRET` | Pendiente de revisión | Alinea el Front con las decisiones 0007 y 0020 ([07-hito-5](prompts/07-hito-5.md)) |
+| 6 | `AdminOnly` en crear y editar; `DeleteProductButton` compartido; confirmación por `?mensaje=` | Pendiente de revisión | Ajustes de la IA durante la implementación ([08-hito-6](prompts/08-hito-6.md)) |

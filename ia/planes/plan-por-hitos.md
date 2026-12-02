@@ -23,7 +23,7 @@ El PDF pide priorizar lo obligatorio (HU-01 a HU-04) y entregar antes de las 10:
 | 3 | Autenticación, roles y categorías (API) | HU-03, HU-04 | Login devuelve el JWT; 401 sin token; 403 para manager | 1 h | Hecho |
 | 4 | API de productos | HU-02, HU-04 | CRUD completo con 400, 404 y 409 correctos | 1.5 h | Hecho |
 | 5 | Front: base, login y sesión | HU-03 | Login, sesión que sobrevive a la recarga, logout | 1 h | Hecho |
-| 6 | Front: gestión de productos | HU-02, HU-04, HU-E3 | Listado, detalle, formulario y eliminación; manager sin acciones | 1.5 h | Pendiente |
+| 6 | Front: gestión de productos | HU-02, HU-04, HU-E3 | Listado, detalle, formulario y eliminación; manager sin acciones | 1.5 h | Hecho |
 | 7 | Cierre de lo obligatorio | — | Entregables del PDF §10 completos y probados desde un clon limpio | 0.75 h | Pendiente |
 | 8 | Extras | HU-E1, HU-E2 | Pruebas automatizadas y endpoint `/health` | resto | Pendiente |
 
