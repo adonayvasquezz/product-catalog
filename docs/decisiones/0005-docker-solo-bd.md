@@ -1,6 +1,6 @@
 # 0005 · Docker solo para la base de datos (por ahora)
 
-- **Estado:** Aceptada
+- **Estado:** Aceptada; desde [0036](0036-health-y-api-en-docker.md) la API también puede correr en Docker con el perfil `app`
 - **Fecha:** 2026-12-01 · **Hito:** 0
 
 ## Contexto

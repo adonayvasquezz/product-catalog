@@ -4,11 +4,11 @@ Nivel 4 de la documentación: por qué se eligió cada solución. Hay un archivo
 
 | # | Decisión | Estado | Hito |
 |---|---|---|---|
-| [0001](0001-estructura-documentacion.md) | Estructura de la documentación | Reemplazada por 0035| Plan |
-| [0002](0002-estructura-del-repositorio.md) | Estructura del repositorio: `api/` y `web/` independientes, npm, `src/`, código en inglés | Reemplazada por 0032| 0 |
-| [0003](0003-version-de-node.md) | Node 22 LTS | Reemplazada por 00332 LTS || 0 |
-| [0004](0004-variables-de-entorno.md) | Un único `.env` en la raíz, versionado | Reemplazada por 0032, 0033 y 0034| 0 |
-| [0005](0005-docker-solo-bd.md) | Docker solo para la BD durante el desarrollo | Actualizada por 0034| 0 |
+| [0001](0001-estructura-documentacion.md) | Estructura de la documentación | Aceptada | Plan |
+| [0002](0002-estructura-del-repositorio.md) | Estructura del repositorio: `api/` y `web/` independientes, npm, `src/`, código en inglés | Aceptada | 0 |
+| [0003](0003-version-de-node.md) | Node 22 LTS | Aceptada | 0 |
+| [0004](0004-variables-de-entorno.md) | Un único `.env` en la raíz, versionado | Aceptada | 0 |
+| [0005](0005-docker-solo-bd.md) | Docker solo para la BD durante el desarrollo | Completada por 0036 | 0 |
 | [0006](0006-estilos-tailwind.md) | Estilos del Front con Tailwind CSS | Aceptada | 0 |
 | [0007](0007-plantillas-api-y-front.md) | Plantillas: API en ESM con Vitest, Front con App Router; guías oficiales para agentes de IA | Aceptada | 0 |
 | [0008](0008-requisitos-fuera-del-repositorio.md) | El PDF de requisitos fuera del repositorio | Aceptada | 0 |
@@ -39,6 +39,7 @@ Nivel 4 de la documentación: por qué se eligió cada solución. Hay un archivo
 | [0033](0033-login-seguro.md) | Login por POST, mensaje genérico y límite de intentos (R1, R5) | Aceptada | Seguridad |
 | [0034](0034-errores-sin-detalle-y-cors-del-front.md) | Errores sin detalle técnico y CORS solo para el Front (R9, R14) | Aceptada | Seguridad |
 | [0035](0035-carga-solo-admin-y-usuarios-al-arrancar.md) | `POST /load` solo para admin; usuarios iniciales al arrancar (R13) | Aceptada | Seguridad |
+| [0036](0036-health-y-api-en-docker.md) | `/health` propio y la API en docker-compose con el perfil `app` (HU-E2) | Aceptada | 8 |
 
 ## Plantilla
 
