@@ -18,3 +18,13 @@
 ## Verificación
 
 Tipos y linter sin errores. En el navegador, como admin, la tabla y el detalle se ven con el nuevo formato (`26 nov 2025` / `17:03 UTC`), sin errores en la consola.
+
+## Segunda ronda
+
+> ¿Por qué no se ve el ID de los productos en la tabla? Haz el botón "ver" como botón outline con padding horizontal. También dime qué tanto tiempo tomaría hacer un buscador por nombre de producto, y hacer las columnas con sorting
+
+- La IA explicó que el Id no estaba porque HU-02 #1 no lo incluye entre las columnas. A pedido del usuario se agregó como primera columna.
+- "Ver" pasó a la variante `outline` de `ui.tsx`, con más espacio horizontal.
+- Estimación: buscador ~10 min, ordenamiento ~15 min más. Con ~30 min para la entrega, la IA recomendó solo el buscador, y el usuario lo aceptó. El ordenamiento quedó fuera.
+- Buscador: filtra en el navegador el listado ya cargado, por descripción o UPC, sin distinguir mayúsculas ni tildes; muestra "Mostrando N de M" y un mensaje cuando no hay coincidencias.
+- Verificado en el navegador: "jabon" → "Jabón en Barra Lavandería 350g"; "7781" → 2 productos por UPC; "zzz" → mensaje sin coincidencias. Tipos y linter sin errores.

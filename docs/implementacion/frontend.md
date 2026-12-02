@@ -18,7 +18,7 @@ Cómo está armado el Front y dónde cambiarlo. Por qué está así: decisiones 
 | `components/AdminOnly.tsx` | Muestra su contenido solo al admin (crear y editar). |
 | `app/login/page.tsx` | Login. |
 | `app/products/layout.tsx` | Protege todas las pantallas de productos y muestra el encabezado con el logout. |
-| `app/products/page.tsx` | Tabla con todos los productos y mensajes de confirmación (`?mensaje=creado`, `actualizado` o `eliminado`). |
+| `app/products/page.tsx` | Tabla con todos los productos (con su Id), buscador por descripción o UPC (sin distinguir mayúsculas ni tildes, `filterProducts()`) y mensajes de confirmación (`?mensaje=creado`, `actualizado` o `eliminado`). |
 | `app/products/new/page.tsx`, `[id]/page.tsx`, `[id]/edit/page.tsx` | Crear, detalle y editar. |
 | `app/page.tsx` | `/` redirige a `/products` o a `/login`. |
 
