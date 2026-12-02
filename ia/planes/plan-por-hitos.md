@@ -25,7 +25,7 @@ El PDF pide priorizar lo obligatorio (HU-01 a HU-04) y entregar antes de las 10:
 | 5 | Front: base, login y sesión | HU-03 | Login, sesión que sobrevive a la recarga, logout | 1 h | Hecho |
 | 6 | Front: gestión de productos | HU-02, HU-04, HU-E3 | Listado, detalle, formulario y eliminación; manager sin acciones | 1.5 h | Hecho |
 | 7 | Cierre de lo obligatorio | — | Entregables del PDF §10 completos y probados desde un clon limpio | 0.75 h | Hecho |
-| 8 | Extras | HU-E1, HU-E2 | Pruebas automatizadas y endpoint `/health` | resto | En curso (HU-E1 hecho, HU-E3 en el hito 6) |
+| 8 | Extras | HU-E1, HU-E2 | Pruebas automatizadas y endpoint `/health` | resto | Hecho (HU-E3, en el hito 6) |
 
 ## Hito 0 · Fundaciones del repositorio
 
