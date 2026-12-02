@@ -107,6 +107,23 @@ En las consultas (GET) el token va en `Authorization: Bearer`; al crear, editar 
 - La API solo acepta peticiones del navegador desde el origen del Front (`CORS_ORIGIN`).
 - Respuestas, validaciones y códigos de error: [decisión 0028](docs/decisiones/0028-contrato-de-la-api-de-productos.md).
 
+## Pruebas
+
+```bash
+cd api
+npm test        # 34 pruebas unitarias, sin base de datos
+```
+
+Cubren lo que pide HU-E1:
+
+- **Campos obligatorios y UPC de 12 dígitos:** `products.schemas.spec.ts`.
+- **UPC único (409), subcategoría de su categoría y 404:** `products.service.spec.ts`.
+- **Login (token con rol, 8 h, mensaje genérico):** `auth.service.spec.ts`.
+- **Tokens (401):** `auth.guard.spec.ts`.
+- **Permisos por rol (403):** `roles.guard.spec.ts`.
+
+Usan Vitest y no Jest ([0007](docs/decisiones/0007-plantillas-api-y-front.md)); la sintaxis es la misma (`describe`, `it`, `expect`).
+
 ## Soporte
 
 Para que soporte asigne una contraseña nueva (las contraseñas se guardan como hash y no se pueden leer):
@@ -124,9 +141,36 @@ npm run user:reset-password -- manager@prueba.local   # pide la contraseña nuev
 - Reiniciar desde cero (borra los datos): `docker compose down -v`
 - Dentro del contenedor, el CSV está en `/data/productos.csv` (solo lectura).
 
+## Supuestos y decisiones
+
+**Supuesto principal.** Las historias de usuario las redactó un Product Owner sin perfil técnico. Por eso, los requisitos del PDF que eran inseguros o contradictorios se trataron como errores de redacción y se corrigieron. En cada caso se mantuvo la intención de negocio. La única excepción es el `.env`: sigue versionado para que el proyecto levante sin configurar nada.
+
+| Qué pedía el PDF | Qué se hizo | Por qué |
+|---|---|---|
+| Login `GET` con credenciales en la URL; el Front envía el secreto JWT; token sin expiración | `POST /auth/login`; secreto solo en la API; token de 8 h | Nadie puede fabricar tokens ni ver contraseñas en logs ([0032](docs/decisiones/0032-secreto-jwt-solo-en-la-api.md), [0033](docs/decisiones/0033-login-seguro.md)) |
+| 401 que dice si el usuario existe | Mensaje genérico y 10 intentos por minuto | Evita descubrir usuarios y la fuerza bruta ([0033](docs/decisiones/0033-login-seguro.md)) |
+| Contraseñas legibles desde la BD | Hash scrypt y comando de reseteo para soporte | Una fuga de la BD no expone contraseñas ([0013](docs/decisiones/0013-contrasenas-con-hash.md)) |
+| UPC guardado como número | Texto de 12 dígitos con `CHECK` | Un número pierde el cero inicial (`010433218194`) ([0012](docs/decisiones/0012-upc-como-texto.md)) |
+| Cargar "todas las filas tal como vienen" | Todas quedan en `import_rows` con su estado; al catálogo solo pasan las válidas (110 de 120) | Cumple "no perder ningún registro" sin romper las reglas de negocio ([0014](docs/decisiones/0014-tabla-de-importacion.md), [0018](docs/decisiones/0018-validacion-de-filas-del-csv.md)) |
+| `POST /load` sin token | Solo admin; los usuarios se crean al arrancar la API | Nadie más puede pisar el catálogo ([0035](docs/decisiones/0035-carga-solo-admin-y-usuarios-al-arrancar.md)) |
+| Eliminar con `GET /products/:id/delete` | `DELETE /products/:id` | Un GET no debe borrar datos ([0023](docs/decisiones/0023-eliminar-con-delete.md)) |
+| El formulario envía la auditoría | La fija la API con el usuario del token | La auditoría no se puede falsificar ([0025](docs/decisiones/0025-auditoria-la-fija-la-api.md)) |
+| Errores 500 con el detalle técnico; CORS abierto | `errorId` en la respuesta y detalle en el log; CORS solo para el Front | No expone información interna ([0034](docs/decisiones/0034-errores-sin-detalle-y-cors-del-front.md)) |
+| `PUT / PATCH` para editar | `PATCH`, con los 3 campos obligatorios siempre | Admite datos opcionales futuros sin reenviar todo ([0028](docs/decisiones/0028-contrato-de-la-api-de-productos.md)) |
+| Pruebas con Jest (HU-E1) | Vitest, la plantilla por defecto de NestJS 12 (ESM); su API es casi idéntica a la de Jest | ([0007](docs/decisiones/0007-plantillas-api-y-front.md)) |
+
+Otros supuestos:
+
+- Las fechas se muestran y se guardan en UTC ([0031](docs/decisiones/0031-fechas-en-utc-en-pantalla.md)).
+- Al repetir la carga, el CSV sobrescribe los productos ([0017](docs/decisiones/0017-recarga-el-csv-sobrescribe.md)).
+- La categoría de un producto se obtiene de su subcategoría ([0011](docs/decisiones/0011-modelo-de-datos.md)).
+
+Riesgos que siguen abiertos y qué hacer antes de desplegar: [docs/seguridad.md](docs/seguridad.md). Todas las decisiones, con sus alternativas: [docs/decisiones](docs/decisiones/README.md).
+
 ## Documentación
 
 - [Arquitectura](docs/arquitectura.md): estructura, módulos y responsabilidades.
+- [Seguridad](docs/seguridad.md): qué está protegido, qué queda pendiente y qué hacer antes de desplegar.
 - [Implementación](docs/implementacion/README.md): cómo funciona cada parte y dónde cambiarla.
 - [Decisiones técnicas](docs/decisiones/README.md): por qué se eligió cada solución.
 - [Uso de IA](ia/README.md): herramientas, prompts, planes y criterio aplicado.
