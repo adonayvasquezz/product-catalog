@@ -200,6 +200,8 @@ El PDF pide priorizar lo obligatorio (HU-01 a HU-04) y entregar antes de las 10:
 
 El PDF pide varias cosas que, aplicadas al pie de la letra, son inseguras o contradictorias. Cada una se decide en su hito; la propuesta es solo el punto de partida.
 
+> **Actualización:** las historias las redactó un Product Owner no técnico, así que estos requisitos se trataron como errores. R1, R2, R3, R5, R9, R13 y R14 se corrigieron en las decisiones [0032 a 0035](../../docs/decisiones/README.md). R15 (`.env` versionado) se mantiene para que el evaluador no tenga que configurar nada.
+
 | # | Qué pide el PDF | Riesgo | Propuesta preliminar | Hito |
 |---|---|---|---|---|
 | R1 | Login por `GET` con usuario y contraseña en la URL (§7) | Las credenciales quedan en logs, historial del navegador y proxies | Cumplir el contrato exacto y no registrar la query string en los logs | 3 |
