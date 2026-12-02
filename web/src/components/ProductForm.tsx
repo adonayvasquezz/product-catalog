@@ -2,7 +2,7 @@
 
 import { type FormEvent, useEffect, useState } from "react";
 import { api, errorMessages } from "@/lib/api";
-import { formatUtc } from "@/lib/format";
+import { formatDate } from "@/lib/format";
 import { type FieldErrors, type ProductFormValues, productFormSchema, toFieldErrors } from "@/lib/product-schema";
 import type { Category, Product, ProductInput, SubCategory } from "@/lib/types";
 import { Button, ButtonLink, ErrorMessages, Field, inputClasses } from "./ui";
@@ -147,8 +147,8 @@ export function ProductForm({
       {/* La auditoría la registra la API con tu usuario y la hora UTC (docs/decisiones/0025). */}
       {initial ? (
         <p className="text-xs text-gray-500">
-          Alta: {formatUtc(initial.dateAdded)} por {initial.addedBy}. Última modificación:{" "}
-          {formatUtc(initial.updatedDate)} por {initial.modifiedBy}. Al guardar se registra tu usuario y la hora actual.
+          Alta: {formatDate(initial.dateAdded)} por {initial.addedBy}. Última modificación:{" "}
+          {formatDate(initial.updatedDate)} por {initial.modifiedBy}. Al guardar se registra tu usuario y la hora actual.
         </p>
       ) : (
         <p className="text-xs text-gray-500">La fecha de alta y tu usuario se registran automáticamente al guardar.</p>

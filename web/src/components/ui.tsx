@@ -4,27 +4,52 @@ import Link from "next/link";
 import type { ButtonHTMLAttributes, ComponentProps, ReactNode } from "react";
 
 const BUTTON_VARIANTS = {
-  primary: "bg-blue-700 text-white hover:bg-blue-800",
-  secondary: "border border-gray-300 bg-white text-gray-800 hover:bg-gray-100",
-  danger: "bg-red-600 text-white hover:bg-red-700",
+  primary: "bg-blue-700 text-white shadow-sm hover:bg-blue-800",
+  secondary: "border border-gray-300 bg-white text-gray-800 shadow-sm hover:bg-gray-50",
+  danger: "bg-red-600 text-white shadow-sm hover:bg-red-700",
+  /** Acciones discretas, p. ej. dentro de una tabla. */
+  ghost: "text-blue-700 hover:bg-blue-50",
+  ghostDanger: "text-red-600 hover:bg-red-50",
+};
+
+const BUTTON_SIZES = {
+  md: "px-4 py-2 text-sm",
+  sm: "px-2.5 py-1 text-xs",
 };
 
 type Variant = keyof typeof BUTTON_VARIANTS;
+type Size = keyof typeof BUTTON_SIZES;
 
-function buttonClasses(variant: Variant): string {
-  return `inline-block rounded px-4 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50 ${BUTTON_VARIANTS[variant]}`;
+export interface ButtonStyle {
+  variant?: Variant;
+  size?: Size;
 }
 
-export function Button({
-  variant = "primary",
-  ...props
-}: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) {
-  return <button className={buttonClasses(variant)} {...props} />;
+function buttonClasses({ variant = "primary", size = "md" }: ButtonStyle): string {
+  return `inline-flex items-center justify-center rounded-md font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${BUTTON_SIZES[size]} ${BUTTON_VARIANTS[variant]}`;
+}
+
+export function Button({ variant, size, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & ButtonStyle) {
+  return <button className={buttonClasses({ variant, size })} {...props} />;
 }
 
 /** Enlace con aspecto de botón (p. ej. "Nuevo producto"). */
-export function ButtonLink({ variant = "primary", ...props }: ComponentProps<typeof Link> & { variant?: Variant }) {
-  return <Link className={buttonClasses(variant)} {...props} />;
+export function ButtonLink({ variant, size, ...props }: ComponentProps<typeof Link> & ButtonStyle) {
+  return <Link className={buttonClasses({ variant, size })} {...props} />;
+}
+
+const BADGE_TONES = {
+  blue: "bg-blue-50 text-blue-700 ring-blue-600/20",
+  gray: "bg-gray-100 text-gray-700 ring-gray-500/20",
+};
+
+/** Etiqueta corta, p. ej. la categoría o la subcategoría de un producto. */
+export function Badge({ tone = "gray", children }: { tone?: keyof typeof BADGE_TONES; children: ReactNode }) {
+  return (
+    <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${BADGE_TONES[tone]}`}>
+      {children}
+    </span>
+  );
 }
 
 export const inputClasses =

@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { DeleteProductButton } from "@/components/DeleteProductButton";
-import { ButtonLink, ErrorMessages, SuccessMessage } from "@/components/ui";
+import { Badge, ButtonLink, ErrorMessages, SuccessMessage } from "@/components/ui";
 import { api, errorMessages } from "@/lib/api";
-import { formatUtc } from "@/lib/format";
+import { formatDateParts } from "@/lib/format";
 import { useSession } from "@/lib/session";
 import type { Product } from "@/lib/types";
 
@@ -49,61 +49,95 @@ function ProductsList() {
   }
 
   return (
-    <section className="flex flex-col gap-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">Productos {products && <span className="text-gray-500">({products.length})</span>}</h1>
-        {isAdmin && <ButtonLink href="/products/new">Nuevo producto</ButtonLink>}
+    <section className="flex flex-col gap-5">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">Productos</h1>
+          <p className="text-sm text-gray-500">
+            {products ? `${products.length} productos en el catálogo` : "Cargando productos…"}
+          </p>
+        </div>
+        {isAdmin && <ButtonLink href="/products/new">+ Nuevo producto</ButtonLink>}
       </div>
 
       <SuccessMessage message={notice} />
       <ErrorMessages messages={errors} />
 
-      {!products && errors.length === 0 && <p className="text-sm text-gray-500">Cargando…</p>}
-
       {products && (
-        <div className="overflow-x-auto rounded-lg bg-white shadow">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-gray-200 bg-gray-50 text-gray-600">
-              <tr>
-                <th className="px-4 py-3">UpcDescription</th>
-                <th className="px-4 py-3">UpcCode</th>
-                <th className="px-4 py-3">Categoría</th>
-                <th className="px-4 py-3">SubCategoría</th>
-                <th className="px-4 py-3">Fecha de alta</th>
-                <th className="px-4 py-3">Fecha de modificación</th>
-                <th className="px-4 py-3">Acciones</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {products.map((product) => (
-                <tr key={product.id} className="hover:bg-gray-50">
-                  <td className="px-4 py-2">{product.upcDescription ?? <span className="text-gray-400">—</span>}</td>
-                  <td className="px-4 py-2 font-mono">{product.upcCode}</td>
-                  <td className="px-4 py-2">{product.categoryCode}</td>
-                  <td className="px-4 py-2">{product.subCategoryCode}</td>
-                  <td className="whitespace-nowrap px-4 py-2">{formatUtc(product.dateAdded)}</td>
-                  <td className="whitespace-nowrap px-4 py-2">{formatUtc(product.updatedDate)}</td>
-                  <td className="whitespace-nowrap px-4 py-2">
-                    <div className="flex items-center gap-3">
-                      <Link href={`/products/${product.id}`} className="text-blue-700 hover:underline">
-                        Ver
-                      </Link>
-                      {isAdmin && (
-                        <>
-                          <Link href={`/products/${product.id}/edit`} className="text-blue-700 hover:underline">
-                            Editar
-                          </Link>
-                          <DeleteProductButton product={product} onDeleted={handleDeleted} onError={setErrors} />
-                        </>
-                      )}
-                    </div>
-                  </td>
+        <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+          <div className="overflow-x-auto">
+            <table className="min-w-full text-left text-sm">
+              <thead className="border-b border-gray-200 bg-gray-50 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <tr>
+                  <th className="px-4 py-3">Descripción</th>
+                  <th className="px-4 py-3">Código UPC</th>
+                  <th className="px-4 py-3">Categoría</th>
+                  <th className="px-4 py-3">Subcategoría</th>
+                  <th className="px-4 py-3">Fecha de alta</th>
+                  <th className="px-4 py-3">Fecha de modificación</th>
+                  <th className="px-4 py-3 text-right">Acciones</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {products.map((product) => (
+                  <tr key={product.id} className="transition-colors hover:bg-blue-50/40">
+                    <td className="px-4 py-3">
+                      <Link href={`/products/${product.id}`} className="font-medium text-gray-900 hover:text-blue-700">
+                        {product.upcDescription ?? <span className="font-normal italic text-gray-400">Sin descripción</span>}
+                      </Link>
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-gray-600">{product.upcCode}</td>
+                    <td className="px-4 py-3">
+                      <Badge tone="blue">{product.categoryCode}</Badge>
+                    </td>
+                    <td className="px-4 py-3">
+                      <Badge>{product.subCategoryCode}</Badge>
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3">
+                      <DateCell iso={product.dateAdded} />
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3">
+                      <DateCell iso={product.updatedDate} />
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3">
+                      <div className="flex items-center justify-end gap-1">
+                        <ButtonLink href={`/products/${product.id}`} variant="ghost" size="sm">
+                          Ver
+                        </ButtonLink>
+                        {isAdmin && (
+                          <>
+                            <ButtonLink href={`/products/${product.id}/edit`} variant="ghost" size="sm">
+                              Editar
+                            </ButtonLink>
+                            <DeleteProductButton
+                              product={product}
+                              onDeleted={handleDeleted}
+                              onError={setErrors}
+                              variant="ghostDanger"
+                              size="sm"
+                            />
+                          </>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </section>
+  );
+}
+
+/** Fecha en dos líneas: el día y, debajo, la hora en UTC. */
+function DateCell({ iso }: { iso: string }) {
+  const { date, time } = formatDateParts(iso);
+  return (
+    <div className="flex flex-col">
+      <span className="text-gray-900">{date}</span>
+      <span className="text-xs text-gray-500">{time}</span>
+    </div>
   );
 }
