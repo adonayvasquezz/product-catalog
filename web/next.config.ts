@@ -12,7 +12,6 @@ const nextConfig: NextConfig = {
   // vienen del .env de la raíz. Se leen en src/lib/config.ts.
   env: {
     NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
-    NEXT_PUBLIC_JWT_SECRET: process.env.NEXT_PUBLIC_JWT_SECRET,
   },
   turbopack: {
     rules: {

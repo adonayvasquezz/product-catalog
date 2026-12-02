@@ -14,8 +14,9 @@ export class ApiError extends Error {
 }
 
 export const api = {
+  // Las credenciales van en el body, no en la URL (docs/decisiones/0033).
   login: (username: string, password: string) =>
-    request<{ accessToken: string }>("GET", `/auth/login?${new URLSearchParams({ username, password })}`),
+    request<{ accessToken: string }>("POST", "/auth/login", { username, password }),
 
   getCategories: () => request<Category[]>("GET", "/categories"),
   getSubCategories: (categoryCode: string) =>
@@ -29,13 +30,13 @@ export const api = {
 };
 
 /**
- * PDF §7 (docs/decisiones/0022): todas las peticiones llevan X-Jwt-Secret. En los GET el token
- * va en Authorization: Bearer; al crear, editar y eliminar, en el campo `token` del body.
+ * PDF §7 (docs/decisiones/0022): en los GET el token va en Authorization: Bearer; al crear,
+ * editar y eliminar, en el campo `token` del body.
  */
 async function request<T>(method: string, path: string, body?: object): Promise<T> {
   const token = getToken();
   const isQuery = method === "GET";
-  const headers: Record<string, string> = { "X-Jwt-Secret": config.jwtSecret };
+  const headers: Record<string, string> = {};
   if (isQuery && token) headers.Authorization = `Bearer ${token}`;
   if (!isQuery) headers["Content-Type"] = "application/json";
 
@@ -44,7 +45,7 @@ async function request<T>(method: string, path: string, body?: object): Promise<
     response = await fetch(`${config.apiUrl}${path}`, {
       method,
       headers,
-      body: isQuery ? undefined : JSON.stringify({ ...body, token }),
+      body: isQuery ? undefined : JSON.stringify(token ? { ...body, token } : body),
     });
   } catch {
     throw new ApiError(0, ["No se pudo conectar con la API. ¿Está corriendo?"]);
