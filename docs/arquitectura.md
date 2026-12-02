@@ -35,13 +35,15 @@ NestJS 12 en ESM ([0007](decisiones/0007-plantillas-api-y-front.md)). Cada módu
 | `src/config.ts` | Único lugar que lee variables de entorno ([0010](decisiones/0010-carga-del-env-en-la-api.md)). |
 | `src/prisma/` | `PrismaModule` y `PrismaService`: la única conexión a la BD. Lo importa cada módulo que usa datos. |
 | `src/import/` | `ImportModule`: carga inicial del CSV con `POST /load` ([detalle](implementacion/carga-inicial.md)). |
+| `src/auth/` | `AuthModule`: `GET /auth/login` y los guards globales de token (401) y rol (403) que protegen toda la API ([detalle](implementacion/autenticacion.md)). |
+| `src/categories/` | `CategoriesModule`: consulta de categorías y subcategorías para los formularios. |
 | `src/products/` | Reglas del producto. Por ahora, la del UPC (`upc.ts`), que comparten la carga y la futura API. |
-| `src/auth/` | Autenticación. Por ahora, el hash de contraseñas (`password.ts`). |
 | `src/common/` | Utilidades sin dueño propio: fechas UTC en el formato del PDF (`dates.ts`). |
+| `src/cli/` | Comandos de consola para soporte, como el reseteo de contraseñas. |
 | `prisma/` | Esquema y migraciones de la base de datos ([detalle](implementacion/base-de-datos.md)). |
 | `src/generated/` | Cliente de Prisma generado; no se versiona. |
 
-`AppController` y `AppService` siguen siendo el ejemplo de la plantilla; se reemplazarán con los módulos del catálogo.
+**Seguridad por defecto:** toda ruta exige token salvo las marcadas con `@Public()` (el login y `POST /load`). Los endpoints de escritura llevan además `@Roles('admin')`.
 
 ## Base de datos
 

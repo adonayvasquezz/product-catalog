@@ -6,6 +6,7 @@ Nivel 3 de la documentación: cómo funcionan las partes importantes y dónde mo
 |---|---|
 | Base de datos: esquema, migraciones y conexión | [base-de-datos.md](base-de-datos.md) |
 | Carga inicial del CSV (`POST /load`) | [carga-inicial.md](carga-inicial.md) |
+| Autenticación, roles y reseteo de contraseñas | [autenticacion.md](autenticacion.md) |
 
 ## ¿Dónde cambio…?
 
@@ -20,6 +21,10 @@ Nivel 3 de la documentación: cómo funcionan las partes importantes y dónde mo
 | Cambiar la regla del UPC | `api/src/products/upc.ts` | Aplica a la carga y a la API |
 | Cambiar el formato de las fechas | `api/src/common/dates.ts` | Único lugar que lee y escribe fechas UTC |
 | Cambiar los usuarios iniciales | `api/src/import/initial-users.ts` | Solo se crean si no existen |
+| Abrir una ruta sin token | `@Public()` en el controlador | Todas las rutas exigen token por defecto |
+| Limitar una ruta al admin | `@Roles('admin')` en el controlador | Obligatorio en todo endpoint de escritura |
+| Cambiar cómo se valida el token o dónde se lee | `api/src/auth/auth.guard.ts` | Ahí también se corrige R2 ([pasos](autenticacion.md#corregir-r2-antes-de-desplegar)) |
+| Restablecer una contraseña | `npm run user:reset-password -- <email>` (en `api/`) | Pide la contraseña nueva por consola |
 | Agregar una dependencia a la API | `cd api` y `npx npm@11 install <paquete>` | Ver la nota siguiente |
 
 ## Dependencias de la API y npm 10

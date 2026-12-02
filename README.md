@@ -61,6 +61,35 @@ Responde un resumen en JSON con las categorías, subcategorías y productos carg
 - Todas las filas, también las rechazadas, quedan en la tabla `import_rows` con su motivo.
 - Detalle y reglas: [docs/implementacion/carga-inicial.md](docs/implementacion/carga-inicial.md).
 
+## Credenciales y login
+
+La carga inicial crea estos usuarios:
+
+| Usuario | Contraseña | Rol | Permisos |
+|---|---|---|---|
+| `admin@prueba.local` | `Admin123!` | admin | Consultar, crear, editar y eliminar |
+| `manager@prueba.local` | `Manager123!` | manager | Solo consultar |
+
+Ejemplo de login y de una consulta con el token (el secreto es el `JWT_SECRET` del `.env`):
+
+```bash
+curl -H 'X-Jwt-Secret: cambia-este-secreto' 'http://localhost:3000/auth/login?username=admin@prueba.local&password=Admin123!'
+# → { "accessToken": "eyJ…" }
+
+curl -H 'X-Jwt-Secret: cambia-este-secreto' -H 'Authorization: Bearer <accessToken>' http://localhost:3000/categories
+```
+
+En las consultas (GET) el token va en `Authorization: Bearer`; al crear, editar y eliminar, en el campo `token` del body. Todas las peticiones llevan `X-Jwt-Secret`. Detalle: [docs/implementacion/autenticacion.md](docs/implementacion/autenticacion.md).
+
+> ⚠️ **Riesgo de seguridad conocido.** Como exige el PDF, la API firma y valida los tokens con el secreto que envía el Front en `X-Jwt-Secret`, así que cualquiera puede fabricar un token válido. Sé que es un riesgo de seguridad: lo implemento porque sigo las instrucciones de la prueba. **En un despliegue real debe corregirse de forma obligatoria** ([decisión 0020](docs/decisiones/0020-secreto-jwt-desde-el-front.md)).
+
+Para que soporte asigne una contraseña nueva (las contraseñas se guardan como hash y no se pueden leer):
+
+```bash
+cd api
+npm run user:reset-password -- manager@prueba.local   # pide la contraseña nueva
+```
+
 ### Utilidades de la base de datos
 
 - Probar la conexión: `docker exec -it prueba-upc-db psql -U prueba -d productos_upc -c "select 1"`
