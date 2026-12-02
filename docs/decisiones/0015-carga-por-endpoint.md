@@ -1,6 +1,6 @@
 # 0015 · Carga inicial por endpoint `POST /load`
 
-- **Estado:** Aceptada
+- **Estado:** Reemplazada por [0035](0035-carga-solo-admin-y-usuarios-al-arrancar.md)
 - **Fecha:** 2026-12-01 · **Hito:** 2 · **Riesgo del plan:** R13
 
 ## Contexto

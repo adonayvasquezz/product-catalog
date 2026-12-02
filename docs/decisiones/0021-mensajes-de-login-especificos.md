@@ -1,6 +1,6 @@
 # 0021 · Mensajes de login específicos
 
-- **Estado:** Aceptada
+- **Estado:** Reemplazada por [0033](0033-login-seguro.md)
 - **Fecha:** 2026-12-01 · **Hito:** 3 · **Riesgo del plan:** R5
 
 ## Contexto

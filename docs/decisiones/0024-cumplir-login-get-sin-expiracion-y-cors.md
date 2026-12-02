@@ -1,6 +1,6 @@
 # 0024 · Login por GET, token sin expiración y CORS abierto
 
-- **Estado:** Aceptada
+- **Estado:** Reemplazada por [0032](0032-secreto-jwt-solo-en-la-api.md) (R3), [0033](0033-login-seguro.md) (R1) y [0034](0034-errores-sin-detalle-y-cors-del-front.md) (R14)
 - **Fecha:** 2026-12-01 · **Hito:** 3 · **Riesgos del plan:** R1, R3, R14
 
 ## Contexto

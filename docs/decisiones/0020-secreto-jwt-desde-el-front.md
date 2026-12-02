@@ -1,6 +1,6 @@
 # 0020 · El secreto JWT lo envía el Front en cada request
 
-- **Estado:** Aceptada
+- **Estado:** Reemplazada por [0032](0032-secreto-jwt-solo-en-la-api.md)
 - **Fecha:** 2026-12-01 · **Hito:** 3 · **Riesgo del plan:** R2
 
 > **Riesgo de seguridad conocido y aceptado.** El equipo sabe que este diseño es inseguro y lo implementa porque así lo exigen las instrucciones de la prueba. **Antes de cualquier despliegue real debe corregirse de forma obligatoria**, como se indica en las consecuencias.

@@ -1,6 +1,6 @@
 # 0017 · Al repetir la carga, el CSV sobrescribe los productos
 
-- **Estado:** Aceptada
+- **Estado:** Aceptada; los usuarios iniciales ahora se crean al arrancar la API ([0035](0035-carga-solo-admin-y-usuarios-al-arrancar.md))
 - **Fecha:** 2026-12-01 · **Hito:** 2
 
 ## Contexto

@@ -1,6 +1,6 @@
 # 0029 · Arquitectura del Front
 
-- **Estado:** Aceptada
+- **Estado:** Aceptada; desde [0032](0032-secreto-jwt-solo-en-la-api.md) el Front ya no envía ni conoce el secreto JWT
 - **Fecha:** 2026-12-01 · **Hito:** 5
 
 ## Contexto

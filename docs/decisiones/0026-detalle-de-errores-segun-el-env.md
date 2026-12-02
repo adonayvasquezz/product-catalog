@@ -1,6 +1,6 @@
 # 0026 · Detalle de los errores inesperados según el `.env`
 
-- **Estado:** Aceptada
+- **Estado:** Aceptada, actualizada por [0034](0034-errores-sin-detalle-y-cors-del-front.md): el `.env` trae ahora `ERROR_DETAILS=false`
 - **Fecha:** 2026-12-01 · **Hito:** 4 · **Riesgo del plan:** R9
 
 ## Contexto
