@@ -1,18 +1,15 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InfoRecord, parse } from 'csv-parse/sync';
 import { readFile } from 'node:fs/promises';
-import { hashPassword } from '../auth/password.js';
 import { config } from '../config.js';
 import { ImportStatus } from '../generated/prisma/enums.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CsvRecord, planImport, PlannedRow } from './import-plan.js';
-import { INITIAL_USERS } from './initial-users.js';
 
 export interface ImportSummary {
   categories: { total: number; created: number };
   subCategories: { total: number; created: number };
   products: { total: number; created: number; updated: number };
-  users: { created: number };
   rows: { total: number; loaded: number; duplicate: number; rejected: number };
   /** Filas rechazadas, duplicadas o cargadas con advertencias. */
   issues: { line: number; status: ImportStatus; reason: string }[];
@@ -26,8 +23,8 @@ interface ParsedCsvRecord {
 }
 
 /**
- * Carga inicial del CSV (HU-01). Se puede repetir sin duplicar: el CSV sobrescribe los
- * productos y los usuarios iniciales solo se crean si faltan (docs/decisiones/0017).
+ * Carga inicial del CSV (HU-01). Se puede repetir sin duplicar: el CSV sobrescribe los productos
+ * (docs/decisiones/0017). Los usuarios iniciales los crea la API al arrancar (auth/initial-users.ts).
  */
 @Injectable()
 export class ImportService {
@@ -39,9 +36,6 @@ export class ImportService {
     const records = await this.readCsv();
     const known = await this.prisma.subCategory.findMany();
     const plan = planImport(records, new Map(known.map((sub) => [sub.code, sub.categoryCode])));
-    const users = await Promise.all(
-      INITIAL_USERS.map(async ({ email, role, password }) => ({ email, role, passwordHash: await hashPassword(password) })),
-    );
 
     // Una sola transacción: si algo falla, no queda una carga a medias.
     const created = await this.prisma.$transaction(
@@ -62,8 +56,6 @@ export class ImportService {
           await tx.product.upsert({ where: { upcCode: product.upcCode }, create: product, update: product });
         }
 
-        const createdUsers = await tx.user.createMany({ data: users, skipDuplicates: true });
-
         await tx.importRow.deleteMany();
         await tx.importRow.createMany({ data: plan.rows.map(toImportRow) });
 
@@ -71,7 +63,6 @@ export class ImportService {
           categories: categories.count,
           subCategories: subCategories.count,
           products: plan.products.length - existingProducts,
-          users: createdUsers.count,
         };
       },
       { timeout: 30_000 },
@@ -85,7 +76,6 @@ export class ImportService {
         created: created.products,
         updated: plan.products.length - created.products,
       },
-      users: { created: created.users },
       rows: {
         total: plan.rows.length,
         loaded: countRows(plan.rows, ImportStatus.loaded),

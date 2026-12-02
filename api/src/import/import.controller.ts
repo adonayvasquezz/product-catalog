@@ -1,13 +1,16 @@
 import { Controller, HttpCode, Post } from '@nestjs/common';
-import { Public } from '../auth/auth.decorators.js';
+import { Roles } from '../auth/auth.decorators.js';
 import { ImportService, ImportSummary } from './import.service.js';
 
 @Controller('load')
 export class ImportController {
   constructor(private readonly importService: ImportService) {}
 
-  /** POST /load: carga inicial del CSV. Sin token, como permite el PDF (docs/decisiones/0015). */
-  @Public()
+  /**
+   * POST /load: carga del CSV. Solo admin, con el token en el body como toda escritura
+   * (docs/decisiones/0035). Los usuarios ya existen: la API los crea al arrancar.
+   */
+  @Roles('admin')
   @Post()
   @HttpCode(200)
   load(): Promise<ImportSummary> {
