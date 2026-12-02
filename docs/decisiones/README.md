@@ -22,6 +22,12 @@ Nivel 4 de la documentación: por qué se eligió cada solución. Hay un archivo
 | [0016](0016-lector-csv.md) | Lector CSV: csv-parse | Aceptada | 2 |
 | [0017](0017-recarga-el-csv-sobrescribe.md) | Al repetir la carga, el CSV sobrescribe los productos | Aceptada | 2 |
 | [0018](0018-validacion-de-filas-del-csv.md) | Validación y normalización de las filas del CSV | Aceptada | 2 |
+| [0019](0019-autenticacion-con-guards-propios.md) | Autenticación con `@nestjs/jwt`, guard global y `@Roles` por endpoint | Aceptada | 3 |
+| [0020](0020-secreto-jwt-desde-el-front.md) | **El secreto JWT lo envía el Front (R2): riesgo aceptado, corregir antes de desplegar** | Aceptada | 3 |
+| [0021](0021-mensajes-de-login-especificos.md) | Mensajes de login específicos (R5) | Aceptada | 3 |
+| [0022](0022-token-segun-el-metodo.md) | Token en el header en GET y en el body en escrituras (R6) | Aceptada | 3 |
+| [0023](0023-eliminar-con-delete.md) | Eliminar con `DELETE /products/:id`, sin el GET del PDF (R7) | Aceptada | 3 |
+| [0024](0024-cumplir-login-get-sin-expiracion-y-cors.md) | Login por GET, token sin expiración y CORS abierto (R1, R3, R14) | Aceptada | 3 |
 
 ## Plantilla
 
