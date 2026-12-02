@@ -154,7 +154,7 @@ npm run user:reset-password -- manager@prueba.local   # pide la contraseña nuev
 - Probar la conexión: `docker exec -it prueba-upc-db psql -U prueba -d productos_upc -c "select 1"`
 - Cadena de conexión: `postgresql://prueba:prueba123@localhost:5432/productos_upc`
 - Adminer (cliente web opcional): `docker compose --profile tools up -d` y abrir http://localhost:8080 con el sistema PostgreSQL, el servidor `db`, el usuario `prueba`, la contraseña `prueba123` y la base `productos_upc`.
-- Reiniciar desde cero (borra los datos): `docker compose down -v`
+- Reiniciar desde cero (borra los datos): `docker compose down -v`. Después, repetir el paso 1, `npm run db:migrate`, reiniciar la API (vuelve a crear los usuarios) y hacer la carga inicial.
 - Dentro del contenedor, el CSV está en `/data/productos.csv` (solo lectura).
 
 ## Supuestos y decisiones
