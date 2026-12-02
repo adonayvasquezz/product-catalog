@@ -47,13 +47,19 @@ npm run dev
 
 ## Carga inicial
 
-Con la API corriendo, carga `data/productos.csv` en la base de datos y crea los usuarios iniciales:
+Al arrancar, la API crea los usuarios `admin` y `manager` si no existen. La carga de `data/productos.csv` la hace el admin con `POST /load`, que exige su token (en el body, como toda escritura):
 
 ```bash
-curl -X POST http://localhost:3000/load
+TOKEN=$(curl -s -X POST -H 'Content-Type: application/json' -d '{"username":"admin@prueba.local","password":"Admin123!"}' http://localhost:3000/auth/login | sed -E 's/.*"accessToken":"([^"]+)".*/\1/')
+curl -X POST -H 'Content-Type: application/json' -d "{\"token\":\"$TOKEN\"}" http://localhost:3000/load
 ```
 
-En Windows PowerShell 5 se puede usar `Invoke-RestMethod -Method Post http://localhost:3000/load`.
+En PowerShell:
+
+```powershell
+$token = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType 'application/json' -Body '{"username":"admin@prueba.local","password":"Admin123!"}').accessToken
+Invoke-RestMethod -Method Post -Uri http://localhost:3000/load -ContentType 'application/json' -Body (@{ token = $token } | ConvertTo-Json)
+```
 
 Responde un resumen en JSON con las categorías, subcategorías y productos cargados, y con cada fila rechazada, duplicada o cargada con advertencias. Con el CSV entregado: 120 filas → 110 productos, 1 fila duplicada y 9 rechazadas.
 
@@ -63,32 +69,30 @@ Responde un resumen en JSON con las categorías, subcategorías y productos carg
 
 ## Credenciales y login
 
-Abre http://localhost:3001 e inicia sesión con uno de estos usuarios, que crea la carga inicial:
+Abre http://localhost:3001 e inicia sesión con uno de estos usuarios, que la API crea al arrancar:
 
 | Usuario | Contraseña | Rol | Permisos |
 |---|---|---|---|
 | `admin@prueba.local` | `Admin123!` | admin | Consultar, crear, editar y eliminar |
 | `manager@prueba.local` | `Manager123!` | manager | Solo consultar |
 
-Ejemplo de login y de una consulta con el token (el secreto es `NEXT_PUBLIC_JWT_SECRET` del `.env`, el mismo que envía el Front):
+Ejemplo de login y de una consulta con el token:
 
 ```bash
-curl -H 'X-Jwt-Secret: cambia-este-secreto' 'http://localhost:3000/auth/login?username=admin@prueba.local&password=Admin123!'
-# → { "accessToken": "eyJ…" }
+curl -X POST -H 'Content-Type: application/json' -d '{"username":"admin@prueba.local","password":"Admin123!"}' http://localhost:3000/auth/login
+# → { "accessToken": "eyJ…" }   (válido 8 horas)
 
-curl -H 'X-Jwt-Secret: cambia-este-secreto' -H 'Authorization: Bearer <accessToken>' http://localhost:3000/categories
+curl -H 'Authorization: Bearer <accessToken>' http://localhost:3000/categories
 ```
 
-En las consultas (GET) el token va en `Authorization: Bearer`; al crear, editar y eliminar, en el campo `token` del body. Todas las peticiones llevan `X-Jwt-Secret`. Detalle: [docs/implementacion/autenticacion.md](docs/implementacion/autenticacion.md).
-
-> ⚠️ **Riesgo de seguridad conocido.** Como exige el PDF, la API firma y valida los tokens con el secreto que envía el Front en `X-Jwt-Secret`, así que cualquiera puede fabricar un token válido. Sé que es un riesgo de seguridad: lo implemento porque sigo las instrucciones de la prueba. **En un despliegue real debe corregirse de forma obligatoria** ([decisión 0020](docs/decisiones/0020-secreto-jwt-desde-el-front.md)).
+En las consultas (GET) el token va en `Authorization: Bearer`; al crear, editar y eliminar, en el campo `token` del body. El login admite 10 intentos por minuto desde la misma IP (después responde 429). Detalle: [docs/implementacion/autenticacion.md](docs/implementacion/autenticacion.md).
 
 ## API
 
 | Método | Ruta | Roles | Descripción |
 |---|---|---|---|
-| GET | `/auth/login?username=…&password=…` | público | Devuelve `{ accessToken }` |
-| POST | `/load` | público | Carga inicial del CSV |
+| POST | `/auth/login` | público | `{ username, password }` → `{ accessToken }` |
+| POST | `/load` | admin | Carga del CSV |
 | GET | `/categories` | admin, manager | Categorías |
 | GET | `/categories/:categoryCode/subcategories` | admin, manager | Subcategorías de una categoría |
 | GET | `/products` | admin, manager | Todos los productos |
@@ -99,7 +103,8 @@ En las consultas (GET) el token va en `Authorization: Bearer`; al crear, editar 
 
 - Se elimina con `DELETE` y no con el `GET /products/:id/delete` del PDF, para que un GET nunca borre datos ([0023](docs/decisiones/0023-eliminar-con-delete.md)).
 - La auditoría (`dateAdded`, `addedBy`, `updatedDate`, `modifiedBy`) la fija la API con el usuario del token ([0025](docs/decisiones/0025-auditoria-la-fija-la-api.md)).
-- Los errores inesperados (500) incluyen el detalle técnico porque el `.env` trae `ERROR_DETAILS=true`, como pide HU-02 #10; al desplegar hay que ponerlo en `false` ([0026](docs/decisiones/0026-detalle-de-errores-segun-el-env.md)).
+- Los errores inesperados (500) responden un mensaje con un `errorId`; el detalle técnico queda en el log de la API con ese mismo id ([0034](docs/decisiones/0034-errores-sin-detalle-y-cors-del-front.md)).
+- La API solo acepta peticiones del navegador desde el origen del Front (`CORS_ORIGIN`).
 - Respuestas, validaciones y códigos de error: [decisión 0028](docs/decisiones/0028-contrato-de-la-api-de-productos.md).
 
 ## Soporte

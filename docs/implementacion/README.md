@@ -22,17 +22,17 @@ Nivel 3 de la documentación: cómo funcionan las partes importantes y dónde mo
 | Cambiar cómo se valida una fila del CSV | `api/src/import/csv-row.ts` | Reglas entre filas: `import-plan.ts` ([detalle](carga-inicial.md#cambios-frecuentes)) |
 | Cambiar la regla del UPC | `api/src/products/upc.ts` | Aplica a la carga y a la API |
 | Cambiar el formato de las fechas | `api/src/common/dates.ts` | Único lugar que lee y escribe fechas UTC |
-| Cambiar los usuarios iniciales | `api/src/import/initial-users.ts` | Solo se crean si no existen |
+| Cambiar los usuarios iniciales | `api/src/auth/initial-users.ts` | Se crean al arrancar la API, solo si no existen |
 | Abrir una ruta sin token | `@Public()` en el controlador | Todas las rutas exigen token por defecto |
 | Limitar una ruta al admin | `@Roles('admin')` en el controlador | Obligatorio en todo endpoint de escritura |
-| Cambiar cómo se valida el token o dónde se lee | `api/src/auth/auth.guard.ts` | Ahí también se corrige R2 ([pasos](autenticacion.md#corregir-r2-antes-de-desplegar)) |
+| Cambiar cómo se valida el token o dónde se lee | `api/src/auth/auth.guard.ts` | El secreto y la duración: `api/src/auth/auth.module.ts` y `config.ts` |
 | Restablecer una contraseña | `npm run user:reset-password -- <email>` (en `api/`) | Pide la contraseña nueva por consola |
 | Cambiar qué datos acepta un producto | `api/src/products/products.schemas.ts` | Lo usan POST y PATCH |
 | Cambiar una regla de negocio del producto | `api/src/products/products.service.ts` | P. ej. la de subcategoría y categoría |
 | Cambiar la forma de la respuesta de un producto | `api/src/products/product-response.ts` | Único punto donde se arma |
 | Agregar un dato opcional al producto | Varios archivos, en orden | [Pasos](productos.md#agregar-un-dato-opcional-nuevo-al-producto) |
 | Mostrar u ocultar el detalle de los errores 500 | `ERROR_DETAILS` en el `.env` | `false` al desplegar |
-| Cambiar la URL de la API o el secreto que usa el Front | `NEXT_PUBLIC_*` en el `.env` | Reiniciar `npm run dev`: se fijan al compilar |
+| Cambiar la URL de la API que usa el Front | `NEXT_PUBLIC_API_URL` en el `.env` | Reiniciar `npm run dev`: se fija al compilar |
 | Agregar una llamada a la API desde el Front | `web/src/lib/api.ts` | Ninguna pantalla usa `fetch` directamente |
 | Cambiar el aspecto de botones y campos | `web/src/components/ui.tsx` | |
 | Cambiar cómo se guarda o lee la sesión | `web/src/lib/session.ts` | |

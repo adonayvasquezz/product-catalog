@@ -8,8 +8,8 @@ Cómo funciona `POST /load` y dónde cambiarlo. Por qué está así: decisiones 
 POST /load ─► ImportService.loadCsv()
                1. readCsv()      lee data/productos.csv (línea, texto original y campos de cada registro)
                2. planImport()   decide el estado de cada fila (lógica pura, sin BD)
-               3. transacción    crea categorías y subcategorías faltantes, crea o actualiza productos,
-                                 crea los usuarios iniciales que falten y reemplaza import_rows
+               3. transacción    crea categorías y subcategorías faltantes, crea o actualiza productos
+                                 y reemplaza import_rows
                4. resumen        conteos + filas con problemas (rejected, duplicate o con advertencias)
 ```
 
@@ -17,11 +17,10 @@ POST /load ─► ImportService.loadCsv()
 
 | Archivo (`api/src/`) | Qué hace |
 |---|---|
-| `import/import.controller.ts` | `POST /load`, sin token. |
+| `import/import.controller.ts` | `POST /load`, solo admin, con el token en el body ([0035](../decisiones/0035-carga-solo-admin-y-usuarios-al-arrancar.md)). |
 | `import/import.service.ts` | Lee el archivo, escribe en la BD en una sola transacción y arma el resumen. |
 | `import/import-plan.ts` | Reglas **entre filas**: idénticas, UPC repetido, subcategoría de otra categoría. |
 | `import/csv-row.ts` | Reglas de **una fila**: columnas, obligatorios, normalización, UPC y fechas. |
-| `import/initial-users.ts` | Usuarios que crea la carga (`admin` y `manager`). |
 | `products/upc.ts` | Reglas del UPC, compartidas con la futura API de productos. |
 | `common/dates.ts` | Lectura estricta y formato de fechas UTC, compartidos con toda la API. |
 | `auth/password.ts` | Hash de contraseñas con scrypt. |
@@ -42,7 +41,7 @@ select line_number, status, reason from import_rows where status <> 'loaded' or 
 
 ## Repetir la carga
 
-No duplica nada: los productos se identifican por UPC y **se sobrescriben con los datos del CSV**. Las categorías y subcategorías que falten se crean. Los usuarios iniciales solo se crean si no existen, así que una contraseña cambiada se respeta.
+No duplica nada: los productos se identifican por UPC y **se sobrescriben con los datos del CSV**. Las categorías y subcategorías que falten se crean. Los usuarios no se tocan: los crea la API al arrancar (`auth/initial-users.ts`).
 
 Los `id` de los productos pueden tener saltos. Cada recarga hace un *upsert* por fila, y PostgreSQL consume un valor de la secuencia aunque la fila solo se actualice. Es normal y no afecta a nada; en una instalación nueva, la primera carga asigna los ids desde 1.
 

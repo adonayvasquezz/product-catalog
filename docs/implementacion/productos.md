@@ -6,7 +6,7 @@ Cómo funciona el CRUD de productos y dónde cambiarlo. El contrato completo (ru
 
 ```text
 POST /products  { token, upcCode, categoryCode, subCategoryCode, upcDescription? }
-  1. AuthGuard        token del body + X-Jwt-Secret → 401 si falta o no es válido (quita token del body)
+  1. AuthGuard        token del body → 401 si falta, no es válido o venció (quita token del body)
   2. RolesGuard       @Roles('admin') → 403 para el manager
   3. Validación zod   productInputSchema → 400 con el campo ("upcCode: es obligatorio")
   4. ProductsService  ¿la subcategoría existe y es de esa categoría? → 400
@@ -52,4 +52,4 @@ Los tres campos obligatorios se envían siempre. Un opcional que **no** viene no
 
 ## Errores inesperados
 
-Siempre quedan en el log con un `errorId`. La respuesta 500 incluye el detalle técnico solo si `ERROR_DETAILS=true` en el `.env`. **Al desplegar, ponerlo en `false`** ([0026](../decisiones/0026-detalle-de-errores-segun-el-env.md)).
+Siempre quedan en el log con un `errorId`. La respuesta 500 solo trae un mensaje con ese `errorId`; el detalle técnico se incluye únicamente si se activa `ERROR_DETAILS=true` (útil en desarrollo; el `.env` lo trae en `false`) ([0034](../decisiones/0034-errores-sin-detalle-y-cors-del-front.md)).

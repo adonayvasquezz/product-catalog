@@ -6,7 +6,7 @@ Cómo está armado el Front y dónde cambiarlo. Por qué está así: decisiones 
 
 | Archivo (`web/src/`) | Qué hace |
 |---|---|
-| `lib/config.ts` | Única lectura de variables de entorno (`NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_JWT_SECRET`). |
+| `lib/config.ts` | Única lectura de variables de entorno (`NEXT_PUBLIC_API_URL`). Nunca guarda secretos. |
 | `lib/session.ts` | Única fuente de la sesión: token en `localStorage`, `useSession()`, `saveToken()` y `clearSession()`. |
 | `lib/api.ts` | Único cliente HTTP: una función por endpoint (`api.getProducts()`, etc.) y `ApiError` con los mensajes de la API. |
 | `lib/types.ts` | Forma de los datos de la API. |
@@ -48,7 +48,7 @@ Logout o 401   ─► clearSession() → el layout de productos redirige a /logi
 
 ## Peticiones
 
-`lib/api.ts` agrega `X-Jwt-Secret` a toda petición y pone el token en `Authorization: Bearer` (GET) o en el campo `token` del body (POST, PATCH, DELETE). Si la API responde 401 con una sesión abierta, la cierra. Si no se puede conectar, lanza `ApiError` con un mensaje claro.
+`lib/api.ts` pone el token en `Authorization: Bearer` (GET) o en el campo `token` del body (POST, PATCH, DELETE). El login es un `POST` con usuario y contraseña en el body. Si la API responde 401 con una sesión abierta (token inválido o vencido a las 8 horas), la cierra. Si no se puede conectar, lanza `ApiError` con un mensaje claro.
 
 ## Cambios frecuentes
 

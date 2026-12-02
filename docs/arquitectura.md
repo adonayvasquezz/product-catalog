@@ -35,7 +35,7 @@ NestJS 12 en ESM ([0007](decisiones/0007-plantillas-api-y-front.md)). Cada módu
 | `src/config.ts` | Único lugar que lee variables de entorno ([0010](decisiones/0010-carga-del-env-en-la-api.md)). |
 | `src/prisma/` | `PrismaModule` y `PrismaService`: la única conexión a la BD. Lo importa cada módulo que usa datos. |
 | `src/import/` | `ImportModule`: carga inicial del CSV con `POST /load` ([detalle](implementacion/carga-inicial.md)). |
-| `src/auth/` | `AuthModule`: `GET /auth/login` y los guards globales de token (401) y rol (403) que protegen toda la API ([detalle](implementacion/autenticacion.md)). |
+| `src/auth/` | `AuthModule`: `POST /auth/login`, los usuarios iniciales y los guards globales de token (401) y rol (403) que protegen toda la API ([detalle](implementacion/autenticacion.md)). |
 | `src/categories/` | `CategoriesModule`: consulta de categorías y subcategorías para los formularios. |
 | `src/products/` | `ProductsModule`: CRUD de productos con sus reglas de negocio, y la regla del UPC (`upc.ts`) que también usa la carga ([detalle](implementacion/productos.md)). |
 | `src/common/` | Piezas sin dueño propio: fechas UTC en el formato del PDF (`dates.ts`) y el filtro global de errores (`all-exceptions.filter.ts`). |
@@ -43,7 +43,7 @@ NestJS 12 en ESM ([0007](decisiones/0007-plantillas-api-y-front.md)). Cada módu
 | `prisma/` | Esquema y migraciones de la base de datos ([detalle](implementacion/base-de-datos.md)). |
 | `src/generated/` | Cliente de Prisma generado; no se versiona. |
 
-**Seguridad por defecto:** toda ruta exige token salvo las marcadas con `@Public()` (el login y `POST /load`). Los endpoints de escritura llevan además `@Roles('admin')`.
+**Seguridad por defecto:** toda ruta exige token salvo las marcadas con `@Public()` (solo el login). Los endpoints de escritura, `POST /load` incluido, llevan además `@Roles('admin')`. El secreto JWT solo lo conoce la API ([0032](decisiones/0032-secreto-jwt-solo-en-la-api.md)).
 
 ## Base de datos
 
