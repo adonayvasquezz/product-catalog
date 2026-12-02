@@ -32,6 +32,9 @@ Nivel 4 de la documentación: por qué se eligió cada solución. Hay un archivo
 | [0026](0026-detalle-de-errores-segun-el-env.md) | Detalle de los errores inesperados según `ERROR_DETAILS` (R9) | Aceptada | 4 |
 | [0027](0027-validacion-con-zod.md) | Validación con zod | Aceptada | 4 |
 | [0028](0028-contrato-de-la-api-de-productos.md) | Contrato de la API de productos: PATCH, respuesta plana y códigos de error | Aceptada | 4 |
+| [0029](0029-arquitectura-del-front.md) | Arquitectura del Front: todo en el cliente, un cliente HTTP y un módulo de sesión | Aceptada | 5 |
+| [0030](0030-validacion-del-front-con-zod.md) | Formulario con estado propio y validación con zod | Aceptada | 5 |
+| [0031](0031-fechas-en-utc-en-pantalla.md) | Fechas en UTC en pantalla | Aceptada | 5 |
 
 ## Plantilla
 
