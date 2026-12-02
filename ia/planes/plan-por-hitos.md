@@ -21,7 +21,7 @@ El PDF pide priorizar lo obligatorio (HU-01 a HU-04) y entregar antes de las 10:
 | 1 | Modelo de datos y migraciones | HU-01 | Las migraciones crean el esquema desde una BD vacía | 0.75 h | Hecho |
 | 2 | Carga inicial desde el CSV | HU-01 | Un comando carga el CSV, muestra el resumen y no duplica al repetirse | 1.5 h | Hecho |
 | 3 | Autenticación, roles y categorías (API) | HU-03, HU-04 | Login devuelve el JWT; 401 sin token; 403 para manager | 1 h | Hecho |
-| 4 | API de productos | HU-02, HU-04 | CRUD completo con 400, 404 y 409 correctos | 1.5 h | Pendiente |
+| 4 | API de productos | HU-02, HU-04 | CRUD completo con 400, 404 y 409 correctos | 1.5 h | Hecho |
 | 5 | Front: base, login y sesión | HU-03 | Login, sesión que sobrevive a la recarga, logout | 1 h | Pendiente |
 | 6 | Front: gestión de productos | HU-02, HU-04, HU-E3 | Listado, detalle, formulario y eliminación; manager sin acciones | 1.5 h | Pendiente |
 | 7 | Cierre de lo obligatorio | — | Entregables del PDF §10 completos y probados desde un clon limpio | 0.75 h | Pendiente |
@@ -125,7 +125,7 @@ El PDF pide priorizar lo obligatorio (HU-01 a HU-04) y entregar antes de las 10:
 - Fechas en formato `YYYY-MM-DDTHH:mm:ssZ` desde un único formateador.
 - Filtro global de errores.
 
-**Decisiones pendientes:** [R7](#requisitos-del-pdf-que-chocan-con-buenas-prácticas), R8, R9, R10. Además:
+**Decisiones** (resueltas en [0023](../../docs/decisiones/0023-eliminar-con-delete.md) y [0025 a 0028](../../docs/decisiones/README.md)): [R7](#requisitos-del-pdf-que-chocan-con-buenas-prácticas), R8, R9, R10. Además:
 
 - `PUT`, `PATCH` o ambos apuntando al mismo servicio.
 - Validación: `class-validator` (la de Nest) o `zod`. Propuesta preliminar: `class-validator`.
