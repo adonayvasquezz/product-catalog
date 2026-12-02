@@ -9,7 +9,7 @@ El PDF (§4, HU-02) maneja todas las fechas en UTC ISO 8601. La API las devuelve
 
 ## Decisión
 
-Se muestran **en UTC**, tal como llegan, con un formato legible: `2026-01-15 14:30:00 UTC`.
+Se muestran **en UTC**, con un formato legible que se aplica solo al mostrarlas (`web/src/lib/format.ts`): `15 ene 2026, 14:30 UTC`; en la tabla, el día y la hora van en dos líneas. Los datos siguen en UTC ISO 8601.
 
 ## Alternativas
 

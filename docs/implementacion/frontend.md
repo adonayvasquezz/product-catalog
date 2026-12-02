@@ -11,8 +11,8 @@ Cómo está armado el Front y dónde cambiarlo. Por qué está así: decisiones 
 | `lib/api.ts` | Único cliente HTTP: una función por endpoint (`api.getProducts()`, etc.) y `ApiError` con los mensajes de la API. |
 | `lib/types.ts` | Forma de los datos de la API. |
 | `lib/product-schema.ts` | Validación del formulario con zod. **Mismas reglas que la API** (`api/src/products/products.schemas.ts`): si cambia una, cambiar ambas. |
-| `lib/format.ts` | Formato de fechas en pantalla (UTC). |
-| `components/ui.tsx` | Piezas visuales base (`Button`, `ButtonLink`, `Field`, `ErrorMessages`, `SuccessMessage`) con las clases de Tailwind. |
+| `lib/format.ts` | Formato de fechas solo para mostrar: `formatDate()` → "15 ene 2026, 14:30 UTC" y `formatDateParts()` para la tabla. |
+| `components/ui.tsx` | Piezas visuales base con las clases de Tailwind: `Button` y `ButtonLink` (variantes y tamaños), `Badge`, `Field`, `ErrorMessages` y `SuccessMessage`. |
 | `components/ProductForm.tsx` | Formulario de crear y editar: validación, aviso de UPC repetido y listas Categoría → SubCategoría. |
 | `components/DeleteProductButton.tsx` | Eliminar con confirmación; se usa en el listado y en el detalle. |
 | `components/AdminOnly.tsx` | Muestra su contenido solo al admin (crear y editar). |

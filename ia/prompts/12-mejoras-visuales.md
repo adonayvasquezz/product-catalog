@@ -1,0 +1,20 @@
+# 12 · Mejoras visuales del Front
+
+- **Fecha:** 2026-12-01
+- **Herramienta:** Claude Code (app de escritorio), modelo Claude Opus 5.5
+
+## Prompt
+
+> Ahora quiero que hagas un poco más bonito el diseño de dentro del app, primero de la descripción del producto y la de la tabla, en la del diseño quiero que formatees la fecha solo al mostrarla para que se vea bien
+
+## Qué hizo la IA
+
+- **Fechas:** `web/src/lib/format.ts` las formatea solo para mostrarlas, con `Intl.DateTimeFormat` en español y en UTC: `15 ene 2026, 14:30 UTC` (`formatDate`), o el día y la hora por separado para la tabla (`formatDateParts`). Los datos siguen en UTC ISO 8601, como dice la decisión [0031](../../docs/decisiones/0031-fechas-en-utc-en-pantalla.md), cuyo texto se actualizó.
+- **`ui.tsx`:** `Button` y `ButtonLink` ganaron tamaños (`md`, `sm`) y variantes discretas (`ghost`, `ghostDanger`); se agregó `Badge` para la categoría y la subcategoría. Las clases siguen concentradas en un solo archivo (decisión 0006).
+- **Tabla:** título con el total de productos, descripción en negrita como enlace al detalle, UPC en fuente monoespaciada, etiquetas de color, fechas en dos líneas y acciones compactas alineadas a la derecha.
+- **Detalle:** una ficha con la descripción como título, el UPC, las etiquetas y las acciones en el encabezado; debajo, la clasificación y la auditoría (fecha y usuario de alta y de la última modificación).
+- **Formulario:** la información de auditoría usa el mismo formato de fecha.
+
+## Verificación
+
+Tipos y linter sin errores. En el navegador, como admin, la tabla y el detalle se ven con el nuevo formato (`26 nov 2025` / `17:03 UTC`), sin errores en la consola.

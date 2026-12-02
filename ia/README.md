@@ -27,7 +27,7 @@ Registro del uso de inteligencia artificial en esta prueba, como pide el PDF (§
 
 - [`planes/plan-por-hitos.md`](planes/plan-por-hitos.md): plan generado al inicio, con el estado de cada hito.
 - [`prompts/`](prompts/): un archivo por etapa, con el prompt, las decisiones consultadas, los ajustes de la IA y la verificación:
-  [01 plan](prompts/01-plan-inicial.md) · [02 hito 0](prompts/02-hito-0.md) · [03 hito 1](prompts/03-hito-1.md) · [04 hito 2](prompts/04-hito-2.md) · [05 hito 3](prompts/05-hito-3.md) · [06 hito 4](prompts/06-hito-4.md) · [07 hito 5](prompts/07-hito-5.md) · [08 hito 6](prompts/08-hito-6.md) · [09 seguridad](prompts/09-correcciones-de-seguridad.md) · [10 hito 7](prompts/10-hito-7.md) · [11 extras](prompts/11-hito-8.md)
+  [01 plan](prompts/01-plan-inicial.md) · [02 hito 0](prompts/02-hito-0.md) · [03 hito 1](prompts/03-hito-1.md) · [04 hito 2](prompts/04-hito-2.md) · [05 hito 3](prompts/05-hito-3.md) · [06 hito 4](prompts/06-hito-4.md) · [07 hito 5](prompts/07-hito-5.md) · [08 hito 6](prompts/08-hito-6.md) · [09 seguridad](prompts/09-correcciones-de-seguridad.md) · [10 hito 7](prompts/10-hito-7.md) · [11 extras](prompts/11-hito-8.md) · [12 mejoras visuales](prompts/12-mejoras-visuales.md)
 
 ## Qué se aceptó, modificó o descartó
 
