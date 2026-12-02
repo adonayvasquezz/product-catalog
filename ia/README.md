@@ -54,3 +54,6 @@ Registro del uso de inteligencia artificial en esta prueba, como pide el PDF (§
 | 4 | Auditoría fijada por la API, detalle de errores con `ERROR_DETAILS`, validación con zod | Aceptado | ([0025](../docs/decisiones/0025-auditoria-la-fija-la-api.md)–[0027](../docs/decisiones/0027-validacion-con-zod.md)) |
 | 4 | Editar con PUT | Modificado | El usuario eligió PATCH, con los 3 campos obligatorios siempre y los opcionales parciales, pensando en datos futuros del CSV ([0028](../docs/decisiones/0028-contrato-de-la-api-de-productos.md)) |
 | 4 | Esquema único para POST y PATCH; 400 como lista; `@CurrentUser()`; filtro probado con `showDetails` | Pendiente de revisión | Ajustes de la IA durante la implementación ([06-hito-4](prompts/06-hito-4.md)) |
+| 5 | `fetch` con cliente propio, estado propio + zod, fechas en UTC, estructura del Front | Aceptado | ([0029](../docs/decisiones/0029-arquitectura-del-front.md)–[0031](../docs/decisiones/0031-fechas-en-utc-en-pantalla.md)) |
+| 5 | Cargar el `.env` con `@next/env` | Corregido por la IA | No funcionaba (Next pisa las variables); se usa `process.loadEnvFile` como en la API ([07-hito-5](prompts/07-hito-5.md)) |
+| 5 | Quitar Cache Components que activó la plantilla; renombrar a `NEXT_PUBLIC_JWT_SECRET` | Pendiente de revisión | Alinea el Front con las decisiones 0007 y 0020 ([07-hito-5](prompts/07-hito-5.md)) |
