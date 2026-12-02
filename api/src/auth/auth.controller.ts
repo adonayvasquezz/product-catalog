@@ -1,23 +1,27 @@
-import { BadRequestException, Controller, Get, Headers, Query } from '@nestjs/common';
+import { Body, Controller, HttpCode, Post, UseGuards } from '@nestjs/common';
+import { ThrottlerGuard } from '@nestjs/throttler';
+import { z } from 'zod';
 import { Public } from './auth.decorators.js';
 import { AuthService } from './auth.service.js';
+
+const loginSchema = z.object({
+  username: z.string({ error: 'es obligatorio' }).trim().min(1, 'es obligatorio'),
+  password: z.string({ error: 'es obligatorio' }).min(1, 'es obligatorio'),
+});
 
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
-  /** GET /auth/login?username=…&password=…, con el header X-Jwt-Secret (PDF §7, docs/decisiones/0024). */
+  /**
+   * POST /auth/login con { username, password } en el body: las credenciales no viajan en la URL,
+   * y hay un límite de intentos por IP (429) (docs/decisiones/0033).
+   */
   @Public()
-  @Get('login')
-  login(
-    @Query('username') username?: string,
-    @Query('password') password?: string,
-    @Headers('x-jwt-secret') secret?: string,
-  ): Promise<{ accessToken: string }> {
-    const missing = [!username && 'username', !password && 'password', !secret && 'el header X-Jwt-Secret'].filter(
-      Boolean,
-    );
-    if (missing.length > 0) throw new BadRequestException(`Falta ${missing.join(', ')}`);
-    return this.authService.login(username!, password!, secret!);
+  @UseGuards(ThrottlerGuard)
+  @Post('login')
+  @HttpCode(200)
+  login(@Body({ schema: loginSchema }) { username, password }: z.infer<typeof loginSchema>) {
+    return this.authService.login(username, password);
   }
 }

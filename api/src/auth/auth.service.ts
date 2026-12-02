@@ -4,27 +4,28 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { AuthUser } from './auth-user.js';
 import { hashPassword, verifyPassword } from './password.js';
 
+/** Un único mensaje para usuario inexistente y contraseña incorrecta (docs/decisiones/0033). */
+const INVALID_CREDENTIALS = 'Usuario o contraseña incorrectos';
+
 @Injectable()
 export class AuthService {
+  /** Hash de una contraseña cualquiera, para tardar lo mismo cuando el usuario no existe. */
+  private readonly dummyHash = hashPassword('contraseña-de-relleno');
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly jwt: JwtService,
   ) {}
 
-  /**
-   * HU-03: devuelve un JWT HS256 con el rol, sin expiración (docs/decisiones/0024).
-   * Se firma con el secreto que envió el cliente (riesgo aceptado: docs/decisiones/0020).
-   * Los mensajes dicen qué dato está mal, como pide HU-03 #2 (docs/decisiones/0021).
-   */
-  async login(username: string, password: string, secret: string): Promise<{ accessToken: string }> {
+  /** HU-03: devuelve un JWT HS256 con el rol, válido 8 horas (docs/decisiones/0032). */
+  async login(username: string, password: string): Promise<{ accessToken: string }> {
     const user = await this.prisma.user.findUnique({ where: { email: normalizeEmail(username) } });
-    if (!user) throw new UnauthorizedException(`El usuario ${username} no existe`);
-    if (!(await verifyPassword(password, user.passwordHash))) {
-      throw new UnauthorizedException('La contraseña es incorrecta');
-    }
+    // Se verifica siempre una contraseña, exista o no el usuario: la demora no revela qué correos existen.
+    const valid = await verifyPassword(password, user?.passwordHash ?? (await this.dummyHash));
+    if (!user || !valid) throw new UnauthorizedException(INVALID_CREDENTIALS);
 
     const payload: AuthUser = { sub: user.id, email: user.email, role: user.role };
-    return { accessToken: await this.jwt.signAsync(payload, { secret, algorithm: 'HS256' }) };
+    return { accessToken: await this.jwt.signAsync(payload) };
   }
 
   /** Para soporte: asigna una contraseña nueva (docs/decisiones/0013). Se usa desde src/cli/reset-password.ts. */
@@ -37,6 +38,6 @@ export class AuthService {
   }
 }
 
-function normalizeEmail(email: string): string {
+export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
 }

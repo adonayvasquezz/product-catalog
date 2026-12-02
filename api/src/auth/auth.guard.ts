@@ -6,10 +6,7 @@ import { AuthRequest, AuthUser } from './auth-user.js';
 
 /**
  * Guard global: toda ruta exige un token válido (401), salvo las marcadas con @Public().
- *
- * RIESGO DE SEGURIDAD ACEPTADO (docs/decisiones/0020): el token se valida con el secreto que
- * envía el cliente en X-Jwt-Secret, como exige el PDF. Cualquiera puede fabricar un token válido.
- * Antes de desplegar, validar solo con un secreto propio del servidor.
+ * El token se valida con el secreto de la API, que nunca sale del servidor (docs/decisiones/0032).
  */
 @Injectable()
 export class AuthGuard implements CanActivate {
@@ -26,13 +23,11 @@ export class AuthGuard implements CanActivate {
     const token = readToken(request);
     if (!token) throw new UnauthorizedException(missingTokenMessage(request));
 
-    const secret = request.header('x-jwt-secret');
-    if (!secret) throw new UnauthorizedException('Falta el header X-Jwt-Secret');
-
     try {
-      request.user = await this.jwt.verifyAsync<AuthUser>(token, { secret, algorithms: ['HS256'] });
+      // Verifica la firma, el algoritmo (HS256) y la expiración.
+      request.user = await this.jwt.verifyAsync<AuthUser>(token);
     } catch {
-      throw new UnauthorizedException('El token no es válido');
+      throw new UnauthorizedException('El token no es válido o expiró');
     }
     return true;
   }
