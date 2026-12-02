@@ -44,6 +44,8 @@ select line_number, status, reason from import_rows where status <> 'loaded' or 
 
 No duplica nada: los productos se identifican por UPC y **se sobrescriben con los datos del CSV**. Las categorías y subcategorías que falten se crean. Los usuarios iniciales solo se crean si no existen, así que una contraseña cambiada se respeta.
 
+Los `id` de los productos pueden tener saltos. Cada recarga hace un *upsert* por fila, y PostgreSQL consume un valor de la secuencia aunque la fila solo se actualice. Es normal y no afecta a nada; en una instalación nueva, la primera carga asigna los ids desde 1.
+
 ## Cambios frecuentes
 
 - **Nueva regla para una fila** (p. ej. un largo máximo de descripción): en `checkCsvRow()` de `csv-row.ts`. Devolver `invalid('motivo')` para rechazarla, o agregar el texto a `warnings` para cargarla con advertencia.

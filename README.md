@@ -83,6 +83,27 @@ En las consultas (GET) el token va en `Authorization: Bearer`; al crear, editar 
 
 > ⚠️ **Riesgo de seguridad conocido.** Como exige el PDF, la API firma y valida los tokens con el secreto que envía el Front en `X-Jwt-Secret`, así que cualquiera puede fabricar un token válido. Sé que es un riesgo de seguridad: lo implemento porque sigo las instrucciones de la prueba. **En un despliegue real debe corregirse de forma obligatoria** ([decisión 0020](docs/decisiones/0020-secreto-jwt-desde-el-front.md)).
 
+## API
+
+| Método | Ruta | Roles | Descripción |
+|---|---|---|---|
+| GET | `/auth/login?username=…&password=…` | público | Devuelve `{ accessToken }` |
+| POST | `/load` | público | Carga inicial del CSV |
+| GET | `/categories` | admin, manager | Categorías |
+| GET | `/categories/:categoryCode/subcategories` | admin, manager | Subcategorías de una categoría |
+| GET | `/products` | admin, manager | Todos los productos |
+| GET | `/products/:id` | admin, manager | Detalle de un producto |
+| POST | `/products` | admin | Crea un producto |
+| PATCH | `/products/:id` | admin | Edita un producto |
+| DELETE | `/products/:id` | admin | Elimina un producto |
+
+- Se elimina con `DELETE` y no con el `GET /products/:id/delete` del PDF, para que un GET nunca borre datos ([0023](docs/decisiones/0023-eliminar-con-delete.md)).
+- La auditoría (`dateAdded`, `addedBy`, `updatedDate`, `modifiedBy`) la fija la API con el usuario del token ([0025](docs/decisiones/0025-auditoria-la-fija-la-api.md)).
+- Los errores inesperados (500) incluyen el detalle técnico porque el `.env` trae `ERROR_DETAILS=true`, como pide HU-02 #10; al desplegar hay que ponerlo en `false` ([0026](docs/decisiones/0026-detalle-de-errores-segun-el-env.md)).
+- Respuestas, validaciones y códigos de error: [decisión 0028](docs/decisiones/0028-contrato-de-la-api-de-productos.md).
+
+## Soporte
+
 Para que soporte asigne una contraseña nueva (las contraseñas se guardan como hash y no se pueden leer):
 
 ```bash

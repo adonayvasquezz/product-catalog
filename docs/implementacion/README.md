@@ -7,6 +7,7 @@ Nivel 3 de la documentación: cómo funcionan las partes importantes y dónde mo
 | Base de datos: esquema, migraciones y conexión | [base-de-datos.md](base-de-datos.md) |
 | Carga inicial del CSV (`POST /load`) | [carga-inicial.md](carga-inicial.md) |
 | Autenticación, roles y reseteo de contraseñas | [autenticacion.md](autenticacion.md) |
+| API de productos (CRUD, validaciones y errores) | [productos.md](productos.md) |
 
 ## ¿Dónde cambio…?
 
@@ -25,6 +26,11 @@ Nivel 3 de la documentación: cómo funcionan las partes importantes y dónde mo
 | Limitar una ruta al admin | `@Roles('admin')` en el controlador | Obligatorio en todo endpoint de escritura |
 | Cambiar cómo se valida el token o dónde se lee | `api/src/auth/auth.guard.ts` | Ahí también se corrige R2 ([pasos](autenticacion.md#corregir-r2-antes-de-desplegar)) |
 | Restablecer una contraseña | `npm run user:reset-password -- <email>` (en `api/`) | Pide la contraseña nueva por consola |
+| Cambiar qué datos acepta un producto | `api/src/products/products.schemas.ts` | Lo usan POST y PATCH |
+| Cambiar una regla de negocio del producto | `api/src/products/products.service.ts` | P. ej. la de subcategoría y categoría |
+| Cambiar la forma de la respuesta de un producto | `api/src/products/product-response.ts` | Único punto donde se arma |
+| Agregar un dato opcional al producto | Varios archivos, en orden | [Pasos](productos.md#agregar-un-dato-opcional-nuevo-al-producto) |
+| Mostrar u ocultar el detalle de los errores 500 | `ERROR_DETAILS` en el `.env` | `false` al desplegar |
 | Agregar una dependencia a la API | `cd api` y `npx npm@11 install <paquete>` | Ver la nota siguiente |
 
 ## Dependencias de la API y npm 10
