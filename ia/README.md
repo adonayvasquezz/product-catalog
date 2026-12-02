@@ -10,14 +10,24 @@ Registro del uso de inteligencia artificial en esta prueba, como pide el PDF (§
 
 ## Cómo se trabajó
 
+- Primero, la IA leyó el PDF y el CSV y armó un [plan por hitos](planes/plan-por-hitos.md). Ahí listó 15 requisitos riesgosos (R1–R15) y unas 20 filas problemáticas del CSV, antes de escribir código.
 - Cada hito sigue el ciclo de [`AGENTS.md`](../AGENTS.md#ciclo-de-cada-hito): la IA propone y el desarrollador decide.
 - Las decisiones técnicas se consultan siempre, con la opción recomendada y sus pros y contras. La respuesta queda en [`docs/decisiones/`](../docs/decisiones/README.md).
-- La IA no hace commits ni cambia la arquitectura sin aprobación.
+- La IA no hace commits: sugiere los mensajes (Conventional Commits) y el desarrollador los hace.
+- Cada cambio se verifica en la práctica: `curl` contra la API, el navegador para el Front y consultas a la BD. Lo verificado queda en cada prompt.
+
+## Resumen del criterio aplicado
+
+- **El desarrollador no siempre siguió a la IA.** Eligió Prisma en vez de Drizzle, ESM + Vitest en vez de Jest, `PATCH` en vez de `PUT` y que la recarga sobrescriba con el CSV. Al principio también eligió cumplir el PDF al pie de la letra en seguridad (R2, R5). Cada caso está en la tabla de abajo.
+- **Cambio de criterio a mitad de la prueba.** Al releer el correo (las historias las escribió un PO no técnico), el desarrollador decidió corregir los requisitos inseguros que antes había aceptado ([09](prompts/09-correcciones-de-seguridad.md)).
+- **Errores de la IA detectados al verificar y corregidos:** el comando de reseteo guardaba `Manager123^!` en lugar de `Manager123!` ([05](prompts/05-hito-3.md)); `@next/env` no pasaba las variables al navegador; la plantilla de Next había activado Cache Components en contra de lo decidido; y la caché de Turbopack servía CSS viejo ([07](prompts/07-hito-5.md)).
+- **Trampas del CSV y del PDF detectadas por la IA:** el UPC numérico pierde ceros, `new Date()` acepta el 30 de febrero, y un `GET` no puede llevar body. Están en [el plan](planes/plan-por-hitos.md).
 
 ## Contenido
 
-- [`prompts/`](prompts/): prompts usados y extractos relevantes de las conversaciones.
-- [`planes/`](planes/): planes y diseños generados.
+- [`planes/plan-por-hitos.md`](planes/plan-por-hitos.md): plan generado al inicio, con el estado de cada hito.
+- [`prompts/`](prompts/): un archivo por etapa, con el prompt, las decisiones consultadas, los ajustes de la IA y la verificación:
+  [01 plan](prompts/01-plan-inicial.md) · [02 hito 0](prompts/02-hito-0.md) · [03 hito 1](prompts/03-hito-1.md) · [04 hito 2](prompts/04-hito-2.md) · [05 hito 3](prompts/05-hito-3.md) · [06 hito 4](prompts/06-hito-4.md) · [07 hito 5](prompts/07-hito-5.md) · [08 hito 6](prompts/08-hito-6.md) · [09 seguridad](prompts/09-correcciones-de-seguridad.md) · [10 hito 7](prompts/10-hito-7.md) · [11 extras](prompts/11-hito-8.md)
 
 ## Qué se aceptó, modificó o descartó
 
