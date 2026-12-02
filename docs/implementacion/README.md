@@ -39,6 +39,9 @@ Nivel 3 de la documentación: cómo funcionan las partes importantes y dónde mo
 | Cambiar una regla de validación del producto | `api/src/products/products.schemas.ts` **y** `web/src/lib/product-schema.ts` | Están duplicadas a propósito ([0030](../decisiones/0030-validacion-del-front-con-zod.md)) |
 | Cambiar los campos o el comportamiento del formulario | `web/src/components/ProductForm.tsx` | Se usa al crear y al editar |
 | Cambiar las columnas de la tabla | `web/src/app/products/page.tsx` | |
+| Agregar un chequeo al estado del sistema | `api/src/health/health.controller.ts` | Lo usa el healthcheck de docker-compose |
+| Cambiar cómo corre la API en Docker | `api/Dockerfile` y el servicio `api` de `docker-compose.yml` | Perfil `app` |
+| Agregar una prueba | Un `*.spec.ts` junto al archivo que prueba | `npm test` en `api/` |
 | Agregar una dependencia a la API | `cd api` y `npx npm@11 install <paquete>` | Ver la nota siguiente |
 
 ## Dependencias de la API y npm 10

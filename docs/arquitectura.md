@@ -17,7 +17,7 @@ Navegador ──► Front (Next.js, :3001) ──HTTP/JSON──► API (NestJS,
 | `api/` | API REST en NestJS. El código vive en `api/src/`. |
 | `web/` | Front en Next.js (App Router). El código vive en `web/src/`. |
 | `data/` | CSV de origen para la carga inicial. |
-| `docker-compose.yml` | PostgreSQL (y Adminer opcional). Solo la BD por ahora ([0005](decisiones/0005-docker-solo-bd.md)). |
+| `docker-compose.yml` | PostgreSQL; además, con perfiles opcionales, la API (`app`) y Adminer (`tools`) ([0036](decisiones/0036-health-y-api-en-docker.md)). |
 | `.env` | Variables de entorno de todo el proyecto, en un único archivo ([0004](decisiones/0004-variables-de-entorno.md)). |
 | `docs/` | Documentación de los niveles 2 a 4. |
 | `ia/` | Registro del uso de IA (exigido por el PDF). |
@@ -40,6 +40,8 @@ NestJS 12 en ESM ([0007](decisiones/0007-plantillas-api-y-front.md)). Cada módu
 | `src/products/` | `ProductsModule`: CRUD de productos con sus reglas de negocio, y la regla del UPC (`upc.ts`) que también usa la carga ([detalle](implementacion/productos.md)). |
 | `src/common/` | Piezas sin dueño propio: fechas UTC en el formato del PDF (`dates.ts`) y el filtro global de errores (`all-exceptions.filter.ts`). |
 | `src/cli/` | Comandos de consola para soporte, como el reseteo de contraseñas. |
+| `src/health/` | `GET /health`: estado de la API y de la BD (HU-E2). |
+| `Dockerfile` | Imagen de la API, que se usa con `docker compose --profile app` ([0036](decisiones/0036-health-y-api-en-docker.md)). |
 | `prisma/` | Esquema y migraciones de la base de datos ([detalle](implementacion/base-de-datos.md)). |
 | `src/generated/` | Cliente de Prisma generado; no se versiona. |
 

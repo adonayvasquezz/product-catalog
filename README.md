@@ -45,6 +45,21 @@ npm install
 npm run dev
 ```
 
+### Alternativa: la API en Docker
+
+En lugar del paso 2, la API puede correr en un contenedor. Aplica las migraciones al arrancar y usa `/health` como healthcheck (HU-E2):
+
+```bash
+docker compose --profile app up -d --build
+docker compose ps          # "db" y "api" deben aparecer como (healthy)
+```
+
+No se puede usar a la vez que `npm run start:dev`: las dos usan el puerto 3000. El Front se levanta igual que en el paso 3.
+
+### Estado del sistema
+
+`GET http://localhost:3000/health` es público y responde `{ "status": "ok", "api": "ok", "database": "ok" }`, o 503 si la base de datos no responde.
+
 ## Carga inicial
 
 Al arrancar, la API crea los usuarios `admin` y `manager` si no existen. La carga de `data/productos.csv` la hace el admin con `POST /load`, que exige su token (en el body, como toda escritura):
@@ -93,6 +108,7 @@ En las consultas (GET) el token va en `Authorization: Bearer`; al crear, editar 
 |---|---|---|---|
 | POST | `/auth/login` | público | `{ username, password }` → `{ accessToken }` |
 | POST | `/load` | admin | Carga del CSV |
+| GET | `/health` | público | Estado de la API y de la base de datos |
 | GET | `/categories` | admin, manager | Categorías |
 | GET | `/categories/:categoryCode/subcategories` | admin, manager | Subcategorías de una categoría |
 | GET | `/products` | admin, manager | Todos los productos |
