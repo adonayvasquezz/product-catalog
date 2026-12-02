@@ -27,7 +27,8 @@ export interface ButtonStyle {
 }
 
 function buttonClasses({ variant = "primary", size = "md" }: ButtonStyle): string {
-  return `inline-flex items-center justify-center rounded-md font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${BUTTON_SIZES[size]} ${BUTTON_VARIANTS[variant]}`;
+  // cursor-pointer: Tailwind 4 deja los <button> con el cursor normal.
+  return `inline-flex cursor-pointer items-center justify-center rounded-md font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${BUTTON_SIZES[size]} ${BUTTON_VARIANTS[variant]}`;
 }
 
 export function Button({ variant, size, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & ButtonStyle) {

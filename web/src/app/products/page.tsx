@@ -7,6 +7,7 @@ import { DeleteProductButton } from "@/components/DeleteProductButton";
 import { Badge, ButtonLink, ErrorMessages, inputClasses, SuccessMessage } from "@/components/ui";
 import { api, errorMessages } from "@/lib/api";
 import { formatDateParts } from "@/lib/format";
+import { filterProducts, nextSort, type ProductSort, type SortKey, sortProducts } from "@/lib/product-list";
 import { useSession } from "@/lib/session";
 import type { Product } from "@/lib/types";
 
@@ -16,6 +17,17 @@ const NOTICES: Record<string, string> = {
   actualizado: "Producto actualizado.",
   eliminado: "Producto eliminado.",
 };
+
+/** Columnas ordenables de la tabla, en orden. */
+const COLUMNS: { key: SortKey; label: string }[] = [
+  { key: "id", label: "Id" },
+  { key: "upcDescription", label: "Descripción" },
+  { key: "upcCode", label: "Código UPC" },
+  { key: "categoryCode", label: "Categoría" },
+  { key: "subCategoryCode", label: "Subcategoría" },
+  { key: "dateAdded", label: "Fecha de alta" },
+  { key: "updatedDate", label: "Fecha de modificación" },
+];
 
 export default function ProductsPage() {
   // useSearchParams necesita un Suspense alrededor (documentación de Next 16).
@@ -34,8 +46,9 @@ function ProductsList() {
   const [notice, setNotice] = useState<string | null>(NOTICES[searchParams.get("mensaje") ?? ""] ?? null);
   const [errors, setErrors] = useState<string[]>([]);
   const [search, setSearch] = useState("");
+  const [sort, setSort] = useState<ProductSort>({ key: "id", direction: "asc" });
 
-  const visible = products ? filterProducts(products, search) : null;
+  const visible = products ? sortProducts(filterProducts(products, search), sort) : null;
 
   const load = useCallback(() => {
     api
@@ -85,13 +98,15 @@ function ProductsList() {
             <table className="min-w-full text-left text-sm">
               <thead className="border-b border-gray-200 bg-gray-50 text-xs font-semibold uppercase tracking-wide text-gray-500">
                 <tr>
-                  <th className="px-4 py-3">Id</th>
-                  <th className="px-4 py-3">Descripción</th>
-                  <th className="px-4 py-3">Código UPC</th>
-                  <th className="px-4 py-3">Categoría</th>
-                  <th className="px-4 py-3">Subcategoría</th>
-                  <th className="px-4 py-3">Fecha de alta</th>
-                  <th className="px-4 py-3">Fecha de modificación</th>
+                  {COLUMNS.map((column) => (
+                    <SortableHeader
+                      key={column.key}
+                      label={column.label}
+                      active={sort.key === column.key}
+                      direction={sort.direction}
+                      onClick={() => setSort((current) => nextSort(current, column.key))}
+                    />
+                  ))}
                   <th className="px-4 py-3 text-right">Acciones</th>
                 </tr>
               </thead>
@@ -156,20 +171,32 @@ function ProductsList() {
   );
 }
 
-/** Filtra por descripción o UPC, sin distinguir mayúsculas ni tildes ("jabon" encuentra "Jabón"). */
-function filterProducts(products: Product[], search: string): Product[] {
-  const term = normalize(search.trim());
-  if (!term) return products;
-  return products.filter(
-    (product) => normalize(product.upcDescription ?? "").includes(term) || product.upcCode.includes(term),
+/** Encabezado que ordena la tabla al hacer clic; la flecha indica la columna y el sentido activos. */
+function SortableHeader({
+  label,
+  active,
+  direction,
+  onClick,
+}: {
+  label: string;
+  active: boolean;
+  direction: ProductSort["direction"];
+  onClick: () => void;
+}) {
+  return (
+    <th className="px-4 py-3" aria-sort={active ? (direction === "asc" ? "ascending" : "descending") : "none"}>
+      <button
+        type="button"
+        onClick={onClick}
+        className={`group -mx-2 -my-1 inline-flex cursor-pointer select-none items-center gap-1 rounded-md px-2 py-1 uppercase tracking-wide transition-colors hover:bg-gray-200/70 hover:text-gray-900 ${active ? "text-gray-900" : ""}`}
+      >
+        {label}
+        <span aria-hidden className={active ? "text-blue-700" : "text-gray-300 group-hover:text-gray-500"}>
+          {active && direction === "desc" ? "▼" : "▲"}
+        </span>
+      </button>
+    </th>
   );
-}
-
-function normalize(text: string): string {
-  return text
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase();
 }
 
 /** Fecha en dos líneas: el día y, debajo, la hora en UTC. */
