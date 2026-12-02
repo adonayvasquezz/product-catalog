@@ -17,6 +17,8 @@ function required(name: string): string {
 export const config = {
   port: Number(process.env.PORT ?? 3000),
   databaseUrl: required('DATABASE_URL'),
+  /** true: los errores 500 incluyen el detalle técnico (HU-02 #10). Apagar al desplegar (docs/decisiones/0026). */
+  errorDetails: process.env.ERROR_DETAILS === 'true',
   /** CSV de la carga inicial: data/productos.csv en la raíz del repo. */
   csvPath: fileURLToPath(new URL('../../data/productos.csv', import.meta.url)),
 };

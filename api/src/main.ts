@@ -1,11 +1,17 @@
+import { StandardSchemaValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
+import { AllExceptionsFilter } from './common/all-exceptions.filter.js';
 import { config } from './config.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   // PDF (HU-03, notas): aceptar peticiones desde cualquier origen (docs/decisiones/0024).
   app.enableCors();
+  // Valida los parámetros que declaran un esquema de zod: @Body({ schema }) (docs/decisiones/0027).
+  app.useGlobalPipes(new StandardSchemaValidationPipe());
+  // Errores 500 con o sin detalle técnico según ERROR_DETAILS (docs/decisiones/0026).
+  app.useGlobalFilters(new AllExceptionsFilter(config.errorDetails));
   await app.listen(config.port);
 }
 await bootstrap();
