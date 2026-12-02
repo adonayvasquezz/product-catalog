@@ -51,7 +51,15 @@ NestJS 12 en ESM ([0007](decisiones/0007-plantillas-api-y-front.md)). Cada módu
 
 ## Front (`web/`)
 
-Por ahora es la plantilla de Next 16 con App Router y Tailwind, en el puerto 3001. `src/app/` contiene las rutas.
+Next 16 (App Router) con Tailwind, en el puerto 3001. Todas las pantallas corren en el navegador, porque la sesión vive en `localStorage` ([0029](decisiones/0029-arquitectura-del-front.md)).
+
+| Ruta | Responsabilidad |
+|---|---|
+| `src/app/` | Pantallas: `/login` y `/products` (protegida por `products/layout.tsx`). Delgadas: usan `lib/` y `components/`. |
+| `src/lib/` | `config.ts` (variables), `session.ts` (sesión), `api.ts` (único cliente HTTP) y `types.ts`. |
+| `src/components/` | Piezas visuales reutilizables. |
+
+Detalle: [implementacion/frontend.md](implementacion/frontend.md).
 
 ## Guías para agentes de IA
 

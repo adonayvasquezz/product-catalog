@@ -8,6 +8,7 @@ Nivel 3 de la documentación: cómo funcionan las partes importantes y dónde mo
 | Carga inicial del CSV (`POST /load`) | [carga-inicial.md](carga-inicial.md) |
 | Autenticación, roles y reseteo de contraseñas | [autenticacion.md](autenticacion.md) |
 | API de productos (CRUD, validaciones y errores) | [productos.md](productos.md) |
+| Front: sesión, cliente HTTP y pantallas | [frontend.md](frontend.md) |
 
 ## ¿Dónde cambio…?
 
@@ -31,6 +32,10 @@ Nivel 3 de la documentación: cómo funcionan las partes importantes y dónde mo
 | Cambiar la forma de la respuesta de un producto | `api/src/products/product-response.ts` | Único punto donde se arma |
 | Agregar un dato opcional al producto | Varios archivos, en orden | [Pasos](productos.md#agregar-un-dato-opcional-nuevo-al-producto) |
 | Mostrar u ocultar el detalle de los errores 500 | `ERROR_DETAILS` en el `.env` | `false` al desplegar |
+| Cambiar la URL de la API o el secreto que usa el Front | `NEXT_PUBLIC_*` en el `.env` | Reiniciar `npm run dev`: se fijan al compilar |
+| Agregar una llamada a la API desde el Front | `web/src/lib/api.ts` | Ninguna pantalla usa `fetch` directamente |
+| Cambiar el aspecto de botones y campos | `web/src/components/ui.tsx` | |
+| Cambiar cómo se guarda o lee la sesión | `web/src/lib/session.ts` | |
 | Agregar una dependencia a la API | `cd api` y `npx npm@11 install <paquete>` | Ver la nota siguiente |
 
 ## Dependencias de la API y npm 10

@@ -70,7 +70,7 @@ La carga inicial crea estos usuarios:
 | `admin@prueba.local` | `Admin123!` | admin | Consultar, crear, editar y eliminar |
 | `manager@prueba.local` | `Manager123!` | manager | Solo consultar |
 
-Ejemplo de login y de una consulta con el token (el secreto es el `JWT_SECRET` del `.env`):
+Ejemplo de login y de una consulta con el token (el secreto es `NEXT_PUBLIC_JWT_SECRET` del `.env`, el mismo que envía el Front):
 
 ```bash
 curl -H 'X-Jwt-Secret: cambia-este-secreto' 'http://localhost:3000/auth/login?username=admin@prueba.local&password=Admin123!'
