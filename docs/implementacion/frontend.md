@@ -11,6 +11,7 @@ Cómo está armado el Front y dónde cambiarlo. Por qué está así: decisiones 
 | `lib/api.ts` | Único cliente HTTP: una función por endpoint (`api.getProducts()`, etc.) y `ApiError` con los mensajes de la API. |
 | `lib/types.ts` | Forma de los datos de la API. |
 | `lib/product-schema.ts` | Validación del formulario con zod. **Mismas reglas que la API** (`api/src/products/products.schemas.ts`): si cambia una, cambiar ambas. |
+| `lib/product-list.ts` | Filtro (descripción o UPC, sin distinguir mayúsculas ni tildes) y orden del listado. Lógica pura. |
 | `lib/format.ts` | Formato de fechas solo para mostrar: `formatDate()` → "15 ene 2026, 14:30 UTC" y `formatDateParts()` para la tabla. |
 | `components/ui.tsx` | Piezas visuales base con las clases de Tailwind: `Button` y `ButtonLink` (variantes y tamaños), `Badge`, `Field`, `ErrorMessages` y `SuccessMessage`. |
 | `components/ProductForm.tsx` | Formulario de crear y editar: validación, aviso de UPC repetido y listas Categoría → SubCategoría. |
@@ -18,7 +19,7 @@ Cómo está armado el Front y dónde cambiarlo. Por qué está así: decisiones 
 | `components/AdminOnly.tsx` | Muestra su contenido solo al admin (crear y editar). |
 | `app/login/page.tsx` | Login. |
 | `app/products/layout.tsx` | Protege todas las pantallas de productos y muestra el encabezado con el logout. |
-| `app/products/page.tsx` | Tabla con todos los productos (con su Id), buscador por descripción o UPC (sin distinguir mayúsculas ni tildes, `filterProducts()`) y mensajes de confirmación (`?mensaje=creado`, `actualizado` o `eliminado`). |
+| `app/products/page.tsx` | Tabla con todos los productos (con su Id), buscador por descripción o UPC, orden por columna (clic en el encabezado) y mensajes de confirmación (`?mensaje=creado`, `actualizado` o `eliminado`). |
 | `app/products/new/page.tsx`, `[id]/page.tsx`, `[id]/edit/page.tsx` | Crear, detalle y editar. |
 | `app/page.tsx` | `/` redirige a `/products` o a `/login`. |
 

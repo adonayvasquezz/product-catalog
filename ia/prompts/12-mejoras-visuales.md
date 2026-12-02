@@ -28,3 +28,12 @@ Tipos y linter sin errores. En el navegador, como admin, la tabla y el detalle s
 - Estimación: buscador ~10 min, ordenamiento ~15 min más. Con ~30 min para la entrega, la IA recomendó solo el buscador, y el usuario lo aceptó. El ordenamiento quedó fuera.
 - Buscador: filtra en el navegador el listado ya cargado, por descripción o UPC, sin distinguir mayúsculas ni tildes; muestra "Mostrando N de M" y un mensaje cuando no hay coincidencias.
 - Verificado en el navegador: "jabon" → "Jabón en Barra Lavandería 350g"; "7781" → 2 productos por UPC; "zzz" → mensaje sin coincidencias. Tipos y linter sin errores.
+
+## Tercera ronda
+
+> Haz el sorting, tenemos tiempo
+
+- El filtro y el orden pasaron a `web/src/lib/product-list.ts` (funciones puras: `filterProducts`, `sortProducts`, `nextSort`), para que `page.tsx` no crezca de más.
+- Cada encabezado ordena al hacer clic: el primer clic es ascendente y el segundo invierte el orden. Una flecha marca la columna activa, y `aria-sort` la anuncia a los lectores de pantalla. Los textos se comparan en español sin distinguir mayúsculas; los productos sin descripción van al final.
+- Verificado en el navegador: por Id (inicial), por descripción ascendente ("Agua…") y descendente ("Yogurt…"), y por fecha de alta (la más antigua, 17 ene 2025). Tipos y linter sin errores.
+- **Corrección pedida por el usuario:** "solo te faltó agregar el clickeable hover en las columnas". Tailwind 4 deja los `<button>` con el cursor normal; se agregó `cursor-pointer` y un fondo al pasar el mouse en los encabezados, y `cursor-pointer` en los botones base de `ui.tsx` (afectaba a toda la app).
