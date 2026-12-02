@@ -43,4 +43,11 @@ Registro del uso de inteligencia artificial en esta prueba, como pide el PDF (§
 | 2 | Al repetir la carga, respetar la BD | Descartado | Se prefirió que el CSV, "fuente oficial del negocio", sobrescriba los productos ([0017](../docs/decisiones/0017-recarga-el-csv-sobrescribe.md)) |
 | 2 | Tratamiento de filas: normalizar formato, nunca adivinar | Modificado | Se aceptó y se agregó convertir fechas en otro formato si se entienden ([0018](../docs/decisiones/0018-validacion-de-filas-del-csv.md)) |
 | 2 | csv-parse como lector | Aceptado | Maneja comillas y da la línea original ([0016](../docs/decisiones/0016-lector-csv.md)) |
-| 2 | Usuarios solo se crean si faltan; advertencias de normalización; reseteo de contraseñas al hito 3 | Pendiente de revisión | Ajustes de la IA durante la implementación ([04-hito-2](prompts/04-hito-2.md)) |
+| 2 | Usuarios iniciales: solo se crean si faltan | Aceptado | Tras la explicación de la IA: una carga pública no debe restablecer la contraseña del admin ([05-hito-3](prompts/05-hito-3.md)) |
+| 2 | Advertencias de normalización; reseteo de contraseñas al hito 3 | Pendiente de revisión | Ajustes de la IA durante la implementación ([04-hito-2](prompts/04-hito-2.md)) |
+| 3 | R2: secreto solo en la API | Descartado | El usuario prefirió seguir el PDF y dejar constancia del riesgo y de la corrección obligatoria antes de desplegar ([0020](../docs/decisiones/0020-secreto-jwt-desde-el-front.md)) |
+| 3 | R5: mensaje genérico en el login | Descartado | Se cumple HU-03 #2 tal cual ([0021](../docs/decisiones/0021-mensajes-de-login-especificos.md)) |
+| 3 | R6: leer el token del header o del body | Modificado | El usuario propuso eliminar con `DELETE`, lo que vuelve coherente la regla estricta por método ([0022](../docs/decisiones/0022-token-segun-el-metodo.md), [0023](../docs/decisiones/0023-eliminar-con-delete.md)) |
+| 3 | `@nestjs/jwt` con guards propios, roles por decorador, R1/R3/R14 tal cual | Aceptado | ([0019](../docs/decisiones/0019-autenticacion-con-guards-propios.md), [0024](../docs/decisiones/0024-cumplir-login-get-sin-expiracion-y-cors.md)) |
+| 3 | Comando de reseteo con la contraseña como argumento | Corregido por la IA | Fallaba en Windows (`!` → `^!`); ahora pide la contraseña por consola ([05-hito-3](prompts/05-hito-3.md)) |
+| 3 | Quitar el ejemplo de la plantilla; 400 si faltan datos en el login; 404 de categoría | Pendiente de revisión | Ajustes de la IA durante la implementación ([05-hito-3](prompts/05-hito-3.md)) |

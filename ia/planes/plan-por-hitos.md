@@ -20,7 +20,7 @@ El PDF pide priorizar lo obligatorio (HU-01 a HU-04) y entregar antes de las 10:
 | 0 | Fundaciones del repositorio | — | BD *healthy*, API en :3000 y Front en :3001 responden | 0.5 h | Hecho |
 | 1 | Modelo de datos y migraciones | HU-01 | Las migraciones crean el esquema desde una BD vacía | 0.75 h | Hecho |
 | 2 | Carga inicial desde el CSV | HU-01 | Un comando carga el CSV, muestra el resumen y no duplica al repetirse | 1.5 h | Hecho |
-| 3 | Autenticación, roles y categorías (API) | HU-03, HU-04 | Login devuelve el JWT; 401 sin token; 403 para manager | 1 h | Pendiente |
+| 3 | Autenticación, roles y categorías (API) | HU-03, HU-04 | Login devuelve el JWT; 401 sin token; 403 para manager | 1 h | Hecho |
 | 4 | API de productos | HU-02, HU-04 | CRUD completo con 400, 404 y 409 correctos | 1.5 h | Pendiente |
 | 5 | Front: base, login y sesión | HU-03 | Login, sesión que sobrevive a la recarga, logout | 1 h | Pendiente |
 | 6 | Front: gestión de productos | HU-02, HU-04, HU-E3 | Listado, detalle, formulario y eliminación; manager sin acciones | 1.5 h | Pendiente |
@@ -104,7 +104,7 @@ El PDF pide priorizar lo obligatorio (HU-01 a HU-04) y entregar antes de las 10:
 - `GET /categories` y `GET /categories/:categoryCode/subcategories`.
 - CORS.
 
-**Decisiones pendientes:** [R1](#requisitos-del-pdf-que-chocan-con-buenas-prácticas), **R2 (la más importante)**, R3, R5, R6, R14 (R4 se resolvió en [0013](../../docs/decisiones/0013-contrasenas-con-hash.md)). Además:
+**Decisiones** (resueltas en [0019 a 0024](../../docs/decisiones/README.md)): [R1](#requisitos-del-pdf-que-chocan-con-buenas-prácticas), **R2 (la más importante)**, R3, R5, R6, R14 (R4 se resolvió en [0013](../../docs/decisiones/0013-contrasenas-con-hash.md)). Además:
 
 - Librería: Nest 12 trae `@nestjs/authentication` oficial (guard global, `@Public()`, `PasswordHasher`), frente a `@nestjs/jwt` con guards propios. Si se adopta, `PasswordHasher` reemplazaría a `api/src/auth/password.ts`.
 - `POST /load` debe quedar público al agregar la autenticación ([0015](../../docs/decisiones/0015-carga-por-endpoint.md)).
@@ -118,7 +118,8 @@ El PDF pide priorizar lo obligatorio (HU-01 a HU-04) y entregar antes de las 10:
 
 **Objetivo:** CRUD de productos con validaciones y manejo de errores (HU-02 del lado de la API).
 
-- `GET /products`, `GET /products/:id`, `POST /products`, `PUT`/`PATCH /products/:id`, `GET /products/:id/delete`.
+- `GET /products`, `GET /products/:id`, `POST /products`, `PUT`/`PATCH /products/:id`, `DELETE /products/:id` (en lugar del `GET /products/:id/delete` del PDF, [0023](../../docs/decisiones/0023-eliminar-con-delete.md)).
+- `@Roles('admin')` en crear, editar y eliminar; aquí se verifica el 403 del manager.
 - 400 con el campo que falla, 404 si el Id no existe, 409 si el UPC ya existe.
 - La subcategoría debe pertenecer a la categoría enviada.
 - Fechas en formato `YYYY-MM-DDTHH:mm:ssZ` desde un único formateador.
